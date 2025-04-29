@@ -1,4 +1,6 @@
 #include "utils.hh"
+#include "geometry.hh"
+#include "window.hh"
 using namespace std;
 
 namespace pro2 {
@@ -26,6 +28,15 @@ void paint_sprite(pro2::Window&              window,
             if (line[_j] >= 0) {
                 window.set_pixel({orig.x + j, orig.y + i}, line[_j]);
             }
+        }
+    }
+}
+
+void paint_rectangle(pro2::Window& window, pro2::Rect rect, pro2::Color color) {
+
+    for (int x = rect.left; x <= rect.right; ++x) {
+        for (int y = rect.top; y <= rect.bottom; ++y) {
+            window.set_pixel({x, y}, color);
         }
     }
 }

@@ -42,6 +42,10 @@ void paint_sprite(pro2::Window&                        window,
                   const std::vector<std::vector<int>>& sprite,
                   bool                                 mirror);
 
+
+
+void paint_rectangle(pro2::Window& window, pro2::Rect rect, pro2::Color color = pro2::yellow);
+
 }  // namespace pro2
 
 #endif

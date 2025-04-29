@@ -1,8 +1,10 @@
 #include "game.hh"
+#include "utils.hh"
 using namespace pro2;
 
 Game::Game(int width, int height)
-    : mario_({width / 2, 150}),
+    : mario_({width / 2, 150}, Keys::Up, Keys::Left, Keys::Right),
+      mario2_({width / 2 + 30, 150}, 'W', 'A', 'D'),
       platforms_{
           Platform(100, 300, 200, 211),
           Platform(0, 200, 250, 261),
@@ -28,6 +30,7 @@ void Game::process_keys(pro2::Window& window) {
 
 void Game::update_objects(pro2::Window& window) {
     mario_.update(window, platforms_);
+    mario2_.update(window, platforms_);
 }
 
 void Game::update_camera(pro2::Window& window) {
@@ -50,6 +53,10 @@ void Game::update_camera(pro2::Window& window) {
     } else if (pos.y > bottom) {
         dy = pos.y - bottom;
     }
+ 
+    // Codi per centrar camara (exercici 0.4), ho trec pq molesta
+    // dx = pos.x - window.camera_center().x;
+    // dy = pos.y - window.camera_center().y;
 
     window.move_camera({dx, dy});
 }
@@ -66,8 +73,22 @@ void Game::update(pro2::Window& window) {
 
 void Game::paint(pro2::Window& window) {
     window.clear(sky_blue);
+
+    // Dibuixem un rectangle
+    // paint_rectangle(window, {200, 100, 240, 120});
+
     for (const Platform& p : platforms_) {
         p.paint(window);
     }
     mario_.paint(window);
+    mario2_.paint(window);
+
+    // Pintem un marc
+    paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().top);
+    paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().bottom - 1);
+    
+    paint_vline(window, window.camera_rect().left, window.camera_rect().top, window.camera_rect().bottom);
+    paint_vline(window, window.camera_rect().right - 1, window.camera_rect().top, window.camera_rect().bottom);
+
+
 }

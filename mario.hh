@@ -13,13 +13,22 @@ class Mario {
     pro2::Pt accel_ = {0, 0};
     int      accel_time_ = 0;
 
+    int jump_key_;
+    int left_key_;
+    int right_key_;
+
     bool grounded_ = false;
 	bool looking_left_ = false;
 
 	void apply_physics_();
 	
  public:
-    Mario(pro2::Pt pos) : pos_(pos), last_pos_(pos) {}
+    Mario(pro2::Pt pos, int jump_key, int left_key, int right_key) 
+    : pos_(pos), 
+      last_pos_(pos), 
+      jump_key_(jump_key), 
+      left_key_(left_key), 
+      right_key_(right_key) {}
 
     void paint(pro2::Window& window) const;
 
