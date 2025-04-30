@@ -5,6 +5,7 @@
 #include <vector>
 #include "platform.hh"
 #include "window.hh"
+#include "coin.hh"
 
 class Mario {
  private:
@@ -19,6 +20,8 @@ class Mario {
 
     bool grounded_ = false;
 	bool looking_left_ = false;
+
+    int coins_collected_ = 0;
 
 	void apply_physics_();
 	
@@ -55,9 +58,18 @@ class Mario {
         set_grounded(!grounded_);
     }
 
+    void collect_coin() {
+        ++coins_collected_;
+    }
+
+    int coins_collected() {
+        return coins_collected_;
+    }
+
     void jump();
 
-    void update(pro2::Window& window, const std::vector<Platform>& platforms);
+    void update(pro2::Window& window, const std::vector<Platform>& platforms, 
+                std::vector<Coin>& coins);
 
  private:
     static const std::vector<std::vector<int>> mario_sprite_normal_;

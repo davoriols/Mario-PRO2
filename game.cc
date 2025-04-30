@@ -12,7 +12,7 @@ Game::Game(int width, int height)
       },
       coins_{
           Coin({300, 120}),
-          Coin({350, 80})
+          Coin({150, 180})
       },
       finished_(false) {
     for (int i = 1; i < 20; i++) {
@@ -33,8 +33,8 @@ void Game::process_keys(pro2::Window& window) {
 }
 
 void Game::update_objects(pro2::Window& window) {
-    mario_.update(window, platforms_);
-    mario2_.update(window, platforms_);
+    mario_.update(window, platforms_, coins_);
+    mario2_.update(window, platforms_, coins_);
 }
 
 void Game::update_camera(pro2::Window& window) {
@@ -100,5 +100,8 @@ void Game::paint(pro2::Window& window) {
     paint_vline(window, window.camera_rect().left, window.camera_rect().top, window.camera_rect().bottom);
     paint_vline(window, window.camera_rect().right - 1, window.camera_rect().top, window.camera_rect().bottom);
 
-
+    // Podem obtenir les monedes recol·lectades tant de cada jugador com en total
+    // std::cout << "monedes mario1 " << mario_.coins_collected() << std::endl;
+    // std::cout << "monedes mario2 " << mario2_.coins_collected() << std::endl;
+    // std::cout << "monedes total " << coins_[0].coins_total() << std::endl;
 }

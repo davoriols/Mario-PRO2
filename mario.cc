@@ -67,7 +67,8 @@ void Mario::jump() {
     }
 }
 
-void Mario::update(pro2::Window& window, const vector<Platform>& platforms) {
+void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
+    vector<Coin>& coins) {
     last_pos_ = pos_;
     if (window.is_key_down(jump_key_)) {
         jump();
@@ -94,6 +95,20 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms) {
         if (platform.has_crossed_floor_downwards(last_pos_, pos_)) {
             set_grounded(true);
             set_y(platform.top());
+        }
+    }
+
+    for (Coin& coin : coins) {
+        int dx = coin.pos().x - pos_.x;
+        int dy = coin.pos().y - pos_.y;
+        // S'Han de modificar aquests valors per l'sprite final de la moneda
+        if (dx < 10 and dx > -10 and dy < 10 and dy > -10) {
+            
+            if (not coin.is_collected()) {
+                coin.set_collected();
+                collect_coin();
+            }
+
         }
     }
 }

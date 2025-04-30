@@ -22,7 +22,7 @@ const vector<vector<int>> Coin::coin_sprite_ = {
     {_, h, s, h, h, s, s, s, h, s, s, s},
     {_, h, h, s, s, s, s, h, h, h, h, _},
     {_, _, _, s, s, s, s, s, s, s, _, _},
-    {_, _, r, r, b, r, r, r, _, _, _, _},
+    {y, y, y, y, y, y, y, y, y, y, y, y},
     {_, r, r, r, b, r, r, b, r, r, r, _},
     {r, r, r, r, b, b, b, b, r, r, r, r},
     {g, g, r, b, y, b, b, y, b, r, g, g},

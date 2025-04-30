@@ -21,6 +21,15 @@ class Coin {
 
     void set_collected() {
         collected_ = true;
+        coins_total_ +=1;
+    }
+
+    bool is_collected() {
+        return collected_;
+    }
+
+    int coins_total() {
+        return coins_total_;
     }
 
  private:
