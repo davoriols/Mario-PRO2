@@ -11,8 +11,9 @@ Game::Game(int width, int height)
           Platform(250, 400, 150, 161),
       },
       coins_{
-          Coin({300, 120}),
-          Coin({150, 180})
+          Coin({300, 129}),
+          Coin({150, 208}),
+          Coin({0, 0})
       },
       finished_(false) {
     for (int i = 1; i < 20; i++) {

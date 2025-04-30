@@ -101,8 +101,11 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
     for (Coin& coin : coins) {
         int dx = coin.pos().x - pos_.x;
         int dy = coin.pos().y - pos_.y;
-        // S'Han de modificar aquests valors per l'sprite final de la moneda
-        if (dx < 10 and dx > -10 and dy < 10 and dy > -10) {
+
+        cout << "pos Mario " << pos_.y << " pos moneda " << coin.pos().y << endl;
+    
+        // Aquest valors representen la hitbox de la moneda
+        if (dx < 11 and dx > -11 and dy < 8 and dy > -22) {
             
             if (not coin.is_collected()) {
                 coin.set_collected();
