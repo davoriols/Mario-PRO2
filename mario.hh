@@ -61,6 +61,9 @@ class Mario {
 
  private:
     static const std::vector<std::vector<int>> mario_sprite_normal_;
+
+    static int coins_total_;
+
 };
 
 #endif
