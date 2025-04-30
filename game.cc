@@ -26,7 +26,7 @@ void Game::process_keys(pro2::Window& window) {
         return;
     }
 
-    if (window.is_key_down('P')) {
+    if (window.was_key_pressed('P')) {
         paused_ = not paused_;
         return;
     }
@@ -58,7 +58,7 @@ void Game::update_camera(pro2::Window& window) {
         dy = pos.y - bottom;
     }
  
-    // Codi per centrar camara (exercici 0.4), ho trec pq molesta
+    // Codi per centrar càmera (exercici 0.4), ho trec pq molesta
     // dx = pos.x - window.camera_center().x;
     // dy = pos.y - window.camera_center().y;
 
