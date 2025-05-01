@@ -30,6 +30,20 @@ const vector<vector<int>> Coin::coin_sprite_ = {
 
 int Coin::coins_total_ = 0;
 
+void Coin::oscillar_() {
+
+    if (oscil_time_ > 0) {
+        decimal_position_ += oscil_acc_;
+        pos_.y = int(decimal_position_);
+        oscil_time_--;
+    }
+
+    if (oscil_time_ == 0) {
+        oscil_acc_ *= -1;
+        oscil_time_ = 20;
+    }
+}
+
 void Coin::paint(pro2::Window& window) const {
     const Pt top_left = {pos_.x - 5, pos_.y - 7};
     if (not collected_) {

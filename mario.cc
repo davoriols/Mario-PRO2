@@ -98,13 +98,13 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
         }
     }
 
+    // Check if coins are collected
     for (Coin& coin : coins) {
         int dx = coin.pos().x - pos_.x;
         int dy = coin.pos().y - pos_.y;
 
-        cout << "pos Mario " << pos_.y << " pos moneda " << coin.pos().y << endl;
-    
         // Aquest valors representen la hitbox de la moneda
+        // Mirem si mario està dins la hitbox
         if (dx < 11 and dx > -11 and dy < 8 and dy > -22) {
             
             if (not coin.is_collected()) {

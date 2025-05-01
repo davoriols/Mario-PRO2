@@ -12,7 +12,7 @@ Game::Game(int width, int height)
       },
       coins_{
           Coin({300, 129}),
-          Coin({150, 208}),
+          Coin({150, 207}),
           Coin({0, 0})
       },
       finished_(false) {
@@ -36,6 +36,10 @@ void Game::process_keys(pro2::Window& window) {
 void Game::update_objects(pro2::Window& window) {
     mario_.update(window, platforms_, coins_);
     mario2_.update(window, platforms_, coins_);
+
+    for (Coin& coin :coins_) {
+        coin.oscillar_();
+    }
 }
 
 void Game::update_camera(pro2::Window& window) {
@@ -73,7 +77,6 @@ void Game::update(pro2::Window& window) {
         update_objects(window);
         update_camera(window);
     }
-    
 }
 
 void Game::paint(pro2::Window& window) {
