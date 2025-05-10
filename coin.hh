@@ -11,7 +11,7 @@ class Coin {
     bool collected_ = false;
 
     int oscil_time_ = 20;
-    double oscil_acc_ = 0.3;
+    double oscil_vel_ = 0.3;
     // Guardem una coord y decimal per poder assolir acceleracions 
     // més baixes que 1. Aquest valor es convertit a enter quan determinem la posició
     double decimal_position_ = pos_.y;

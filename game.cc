@@ -1,4 +1,5 @@
 #include "game.hh"
+#include "coin.hh"
 #include "utils.hh"
 using namespace pro2;
 
@@ -11,13 +12,13 @@ Game::Game(int width, int height)
           Platform(250, 400, 150, 161),
       },
       coins_{
-          Coin({300, 129}),
-          Coin({150, 207}),
-          Coin({0, 0})
+          Coin({150, 160}),
+          Coin({50, 200}),
       },
       finished_(false) {
     for (int i = 1; i < 20; i++) {
         platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150, 161));
+        coins_.push_back(Coin({230 + i * 200, 90}));
     }
 }
 
@@ -62,7 +63,7 @@ void Game::update_camera(pro2::Window& window) {
     } else if (pos.y > bottom) {
         dy = pos.y - bottom;
     }
- 
+
     // Codi per centrar càmera (exercici 0.4), ho trec pq molesta
     // dx = pos.x - window.camera_center().x;
     // dy = pos.y - window.camera_center().y;
@@ -100,7 +101,7 @@ void Game::paint(pro2::Window& window) {
     // Pintem un marc
     paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().top);
     paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().bottom - 1);
-    
+
     paint_vline(window, window.camera_rect().left, window.camera_rect().top, window.camera_rect().bottom);
     paint_vline(window, window.camera_rect().right - 1, window.camera_rect().top, window.camera_rect().bottom);
 

@@ -33,13 +33,13 @@ int Coin::coins_total_ = 0;
 void Coin::oscillar_() {
 
     if (oscil_time_ > 0) {
-        decimal_position_ += oscil_acc_;
+        decimal_position_ += oscil_vel_;
         pos_.y = int(decimal_position_);
         oscil_time_--;
     }
 
-    if (oscil_time_ == 0) {
-        oscil_acc_ *= -1;
+    if (oscil_time_ <= 0) {
+        oscil_vel_ *= -1;
         oscil_time_ = 20;
     }
 }
