@@ -2,6 +2,7 @@
 #define GAME_HH
 
 #include <vector>
+#include "finder.hh"
 #include "mario.hh"
 #include "platform.hh"
 #include "window.hh"
@@ -11,6 +12,8 @@ class Game {
     Mario                 mario_;
     Mario                 mario2_;
     std::vector<Platform> platforms_;
+    Finder<Platform>      platFinder_;
+
     std::vector<Coin>     coins_;
 
     bool finished_;

@@ -11,15 +11,24 @@ Game::Game(int width, int height)
           Platform(0, 200, 250, 261),
           Platform(250, 400, 150, 161),
       },
+      platFinder_(),
       coins_{
           Coin({150, 160}),
           Coin({50, 200}),
       },
       finished_(false) {
-    for (int i = 1; i < 20; i++) {
-        platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150, 161));
-        coins_.push_back(Coin({230 + i * 200, 90}));
+    for (int i = 1; i < 90; i++) {
+        for (int j = 0; j < 90 ; ++j) {
+            platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
+            coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
+        }
     }
+
+    // Afegim cada plataforma a un Finder de plataformes:
+    for (Platform& plat : platforms_) {
+        platFinder_.add(&plat);
+    }
+
 }
 
 void Game::process_keys(pro2::Window& window) {
@@ -83,8 +92,12 @@ void Game::update(pro2::Window& window) {
 void Game::paint(pro2::Window& window) {
     window.clear(sky_blue);
 
-    for (const Platform& p : platforms_) {
-        p.paint(window);
+    std::set<const Platform *> platVisibles = platFinder_.query(window.camera_rect());
+
+    // std::cout << platVisibles.empty();
+
+    for (auto plat : platVisibles) {
+        plat->paint(window);
     }
 
     for (const Coin& c : coins_) {
