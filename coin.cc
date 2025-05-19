@@ -30,6 +30,7 @@ const vector<vector<int>> Coin::coin_sprite_ = {
 
 int Coin::coins_total_ = 0;
 
+// Acció encarregada de actualitzar la posició de la moneda per que oscil·li
 void Coin::oscillar_() {
 
     if (oscil_time_ > 0) {
@@ -44,6 +45,7 @@ void Coin::oscillar_() {
     }
 }
 
+// Acció per pintar la moneda en la pantalla
 void Coin::paint(pro2::Window& window) const {
     const Pt top_left = {pos_.x - 5, pos_.y - 7};
     if (not collected_) {

@@ -83,9 +83,6 @@ void Game::update(pro2::Window& window) {
 void Game::paint(pro2::Window& window) {
     window.clear(sky_blue);
 
-    // Dibuixem un rectangle
-    // paint_rectangle(window, {200, 100, 240, 120});
-
     for (const Platform& p : platforms_) {
         p.paint(window);
     }

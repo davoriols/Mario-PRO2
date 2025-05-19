@@ -14,6 +14,9 @@ class Mario {
     pro2::Pt accel_ = {0, 0};
     int      accel_time_ = 0;
 
+    /**
+     * @brief tecles per moure el mario
+     */
     int jump_key_;
     int left_key_;
     int right_key_;
@@ -21,16 +24,19 @@ class Mario {
     bool grounded_ = false;
 	bool looking_left_ = false;
 
+	/**
+     * @brief guardem cuantes monedes ha recollit cada mario
+     */
     int coins_collected_ = 0;
 
 	void apply_physics_();
-	
+
  public:
-    Mario(pro2::Pt pos, int jump_key, int left_key, int right_key) 
-    : pos_(pos), 
-      last_pos_(pos), 
-      jump_key_(jump_key), 
-      left_key_(left_key), 
+    Mario(pro2::Pt pos, int jump_key, int left_key, int right_key)
+    : pos_(pos),
+      last_pos_(pos),
+      jump_key_(jump_key),
+      left_key_(left_key),
       right_key_(right_key) {}
 
     void paint(pro2::Window& window) const;
@@ -58,17 +64,24 @@ class Mario {
         set_grounded(!grounded_);
     }
 
+
+    /**
+     * @brief metode per actualitzar les monedes que hem recollit
+     */
     void collect_coin() {
         ++coins_collected_;
     }
 
+    /**
+     * @brief metode que retorna les monedes que ha recollit el mario
+     */
     int coins_collected() {
         return coins_collected_;
     }
 
     void jump();
 
-    void update(pro2::Window& window, const std::vector<Platform>& platforms, 
+    void update(pro2::Window& window, const std::vector<Platform>& platforms,
                 std::vector<Coin>& coins);
 
  private:

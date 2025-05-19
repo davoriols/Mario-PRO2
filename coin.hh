@@ -4,38 +4,69 @@
 #include <vector>
 #include "window.hh"
 
+/**
+ * @class Coin
+ *
+ * La clase 'Coin' es dedica a generar monedes. Implementa un contador per les monedes totals, i
+ * la capacitat d'osicil·lar com a animació.
+ */
 class Coin {
  private:
     pro2::Pt pos_;
- 
+
+    /**
+     * @brief variabla que guarda si la moneda ha sigut recollida
+     */
     bool collected_ = false;
 
+    /**
+     * @brief Dades necessaries per guardar la posició de la moneda
+     * quan oscil·la.
+     *
+     * Guardem una coord y decimal per poder assolir acceleracions
+     * més baixes que 1. Aquest valor es convertit a enter quan
+     * determinem la posició
+     *
+     */
     int oscil_time_ = 20;
     double oscil_vel_ = 0.3;
-    // Guardem una coord y decimal per poder assolir acceleracions 
-    // més baixes que 1. Aquest valor es convertit a enter quan determinem la posició
     double decimal_position_ = pos_.y;
 
  public:
     Coin(pro2::Pt pos) : pos_(pos) {}
 
+    /**
+     * @brief actualitza la posició de la moneda per que oscil·li
+     */
     void oscillar_();
 
     void paint(pro2::Window& window) const;
 
+    /**
+     * @brief retorna la posició de la moneda
+     */
     pro2::Pt pos() const {
         return pos_;
     }
 
+    /**
+     * @brief mètode per actualitzar l'estat de la moneda
+     */
     void set_collected() {
         collected_ = true;
         coins_total_ +=1;
     }
 
+    /**
+     * @brief metode per saber si la moneda ha sigut recollida
+     */
     bool is_collected() {
         return collected_;
     }
 
+    /**
+     * @brief metode per saber el nombre de monedes que s'han recollit en total
+     */
     int coins_total() {
         return coins_total_;
     }

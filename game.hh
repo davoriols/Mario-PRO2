@@ -30,6 +30,9 @@ class Game {
         return finished_;
     }
 
+    /**
+     * @brief retorna si el joc esta pausat
+     */
     bool is_paused() const {
         return paused_;
     }
