@@ -71,6 +71,14 @@ class Coin {
         return coins_total_;
     }
 
+    /**
+     * @brief retorna el rectangle que conte la moneda
+     * Com totes les monedes tenen el mateix sprite, el rectangle és el següent
+     */
+    pro2::Rect get_rect() const {
+        return {pos_.x - 5, pos_.y - 7, pos_.x + 4, pos_.y + 6};
+    }
+
  private:
     static const std::vector<std::vector<int>> coin_sprite_;
 

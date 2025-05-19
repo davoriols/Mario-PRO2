@@ -15,6 +15,7 @@ class Game {
     Finder<Platform>      platFinder_;
 
     std::vector<Coin>     coins_;
+    Finder<Coin>          coinFinder_;
 
     bool finished_;
     bool paused_ = false;

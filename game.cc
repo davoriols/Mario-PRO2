@@ -16,6 +16,7 @@ Game::Game(int width, int height)
           Coin({150, 160}),
           Coin({50, 200}),
       },
+      coinFinder_(),
       finished_(false) {
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
@@ -27,6 +28,11 @@ Game::Game(int width, int height)
     // Afegim cada plataforma a un Finder de plataformes:
     for (Platform& plat : platforms_) {
         platFinder_.add(&plat);
+    }
+
+    // I cada moneda
+    for (Coin& coin : coins_) {
+        coinFinder_.add(&coin);
     }
 
 }
@@ -94,15 +100,19 @@ void Game::paint(pro2::Window& window) {
 
     std::set<const Platform *> platVisibles = platFinder_.query(window.camera_rect());
 
-    // std::cout << platVisibles.empty();
-
     for (auto plat : platVisibles) {
         plat->paint(window);
     }
 
-    for (const Coin& c : coins_) {
-        c.paint(window);
+    std::set<const Coin *> coinVisibles = coinFinder_.query(window.camera_rect());
+
+    for (auto coin : coinVisibles) {
+        coin->paint(window);
     }
+
+    // for (const Coin& c : coins_) {
+    //     c.paint(window);
+    // }
 
     mario_.paint(window);
     mario2_.paint(window);
