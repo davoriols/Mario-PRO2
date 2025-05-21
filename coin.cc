@@ -47,7 +47,7 @@ void Coin::oscillar_() {
 
 // Acció per pintar la moneda en la pantalla
 void Coin::paint(pro2::Window& window) const {
-    const Pt top_left = {pos_.x - 5, pos_.y - 7};
+    const Pt top_left = {get_rect().left, get_rect().top};
     if (not collected_) {
         paint_sprite(window, top_left, coin_sprite_, false);
     }

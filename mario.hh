@@ -64,6 +64,13 @@ class Mario {
         set_grounded(!grounded_);
     }
 
+    /**
+     * @brief retorna el rectangle de l'esprite del mario
+     */
+    pro2::Rect get_rect() const {
+        // El mario te la coord y de la seva posició al terra i no al centre
+        return {pos_.x - 6, pos_.y - 15, pos_.x + 5, pos_.y};
+    }
 
     /**
      * @brief metode per actualitzar les monedes que hem recollit

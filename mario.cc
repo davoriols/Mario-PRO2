@@ -75,7 +75,7 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
     }
 
     // Velocitat horitzontal
-    speed_.x = 0; 
+    speed_.x = 0;
     if (window.is_key_down(left_key_)) {
         speed_.x = -4;
     } else if (window.is_key_down(right_key_)) {
@@ -103,15 +103,12 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
         int dx = coin.pos().x - pos_.x;
         int dy = coin.pos().y - pos_.y;
 
-        // Aquest valors representen la hitbox de la moneda
-        // Mirem si mario està dins la hitbox
-        if (dx < 11 and dx > -11 and dy < 8 and dy > -22) {
-            
+        // Mirem si mario està dins la hitbox de la moneda per recolectar-la
+        if (interseccio_rectangles(coin.get_rect(), get_rect())) {
             if (not coin.is_collected()) {
                 coin.set_collected();
                 collect_coin();
             }
-
         }
     }
 }

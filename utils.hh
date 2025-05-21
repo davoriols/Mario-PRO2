@@ -42,6 +42,16 @@ void paint_sprite(pro2::Window&                        window,
                   const std::vector<std::vector<int>>& sprite,
                   bool                                 mirror);
 
+/**
+ * @brief Determina si dos rectanles estan tocant-se
+ *
+ * @param r1     Rectangle 1
+ * @param r2     Rectangle 2
+ *
+ * @returns      True si els rectangles es toquen, false altrament
+ */
+bool interseccio_rectangles(pro2::Rect r1, pro2::Rect r2);
+
 }  // namespace pro2
 
 #endif

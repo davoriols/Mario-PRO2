@@ -1,4 +1,5 @@
 #include "utils.hh"
+#include "Clase finder/S10442_ca-public/geometry.hh"
 #include "geometry.hh"
 #include "window.hh"
 using namespace std;
@@ -32,13 +33,8 @@ void paint_sprite(pro2::Window&              window,
     }
 }
 
-void paint_rectangle(pro2::Window& window, pro2::Rect rect, pro2::Color color) {
-
-    for (int x = rect.left; x <= rect.right; ++x) {
-        for (int y = rect.top; y <= rect.bottom; ++y) {
-            window.set_pixel({x, y}, color);
-        }
-    }
+bool interseccio_rectangles(pro2::Rect r1, pro2::Rect r2) {
+    return (not (r1.left > r2.right or r1.right < r2.left or r1.top > r2.bottom or r1.bottom < r2.top));
 }
 
 }  // namespace pro2

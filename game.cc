@@ -13,7 +13,7 @@ Game::Game(int width, int height)
       },
       platFinder_(),
       coins_{
-          Coin({150, 160}),
+          Coin({150, 172}),
           Coin({50, 200}),
       },
       coinFinder_(),
@@ -22,6 +22,7 @@ Game::Game(int width, int height)
         for (int j = 0; j < 90 ; ++j) {
             platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
             coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
+            coins_.push_back(Coin({230 + i * 200 + 100, 87 + 14 * j}));
         }
     }
 

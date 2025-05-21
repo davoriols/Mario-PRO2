@@ -12,8 +12,6 @@ template <class T>
 class Finder {
  private:
 
-    //std::map<int, std::set<const T *>> contenidor_;
-
     std::vector<std::vector<std::set<const T *>>> contenidor_;
     std::map<const T *, std::set<std::pair<int, int>>> coordenades_;
 
@@ -107,7 +105,7 @@ class Finder {
                 pro2::Rect rect = (it)->get_rect();
 
                 // Condicio que determina si sobrelapa o no
-                if (!(rect.left > qrect.right or rect.right < qrect.left or rect.top > qrect.bottom or rect.bottom < qrect.top)) {
+                if (not (rect.left > qrect.right or rect.right < qrect.left or rect.top > qrect.bottom or rect.bottom < qrect.top)) {
 
                     visible.insert(it);
                 }
