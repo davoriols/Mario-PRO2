@@ -3,6 +3,7 @@
 
 #include <cassert>
 #include "geometry.hh"
+#include "utils.hh"
 #include <set>
 #include <map>
 #include <vector>
@@ -105,7 +106,7 @@ class Finder {
                 pro2::Rect rect = (it)->get_rect();
 
                 // Condicio que determina si sobrelapa o no
-                if (not (rect.left > qrect.right or rect.right < qrect.left or rect.top > qrect.bottom or rect.bottom < qrect.top)) {
+                if (pro2::interseccio_rectangles(rect, qrect)) {
 
                     visible.insert(it);
                 }
