@@ -1,5 +1,5 @@
 #include "utils.hh"
-#include "Clase finder/S10442_ca-public/geometry.hh"
+#include "geometry.hh"
 #include "geometry.hh"
 #include "window.hh"
 using namespace std;

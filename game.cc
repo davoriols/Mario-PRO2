@@ -22,7 +22,7 @@ Game::Game(int width, int height)
         for (int j = 0; j < 90 ; ++j) {
             platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
             coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
-            coins_.push_back(Coin({230 + i * 200 + 100, 87 + 14 * j}));
+            coins_.push_back(Coin({230 + i * 200 + 100, 87 + 50 * j}));
         }
     }
 
@@ -111,13 +111,8 @@ void Game::paint(pro2::Window& window) {
         coin->paint(window);
     }
 
-    // for (const Coin& c : coins_) {
-    //     c.paint(window);
-    // }
-
     mario_.paint(window);
     mario2_.paint(window);
-
 
     // Pintem un marc
     paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().top);
