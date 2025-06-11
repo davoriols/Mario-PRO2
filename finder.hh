@@ -13,8 +13,8 @@ template <class T>
 class Finder {
  private:
 
-    std::vector<std::vector<std::set<const T *>>> contenidor_;
-    std::map<const T *, std::set<std::pair<int, int>>> coordenades_;
+    std::vector<std::vector<std::set<T *>>> contenidor_;
+    std::map<T *, std::set<std::pair<int, int>>> coordenades_;
 
     int contenidorSize = 20000;
     int cellSize = 2000;
@@ -22,7 +22,7 @@ class Finder {
 
  public:
     Finder() {
-        contenidor_.resize(contenidorSize / cellSize, std::vector<std::set<const T*>>(contenidorSize / cellSize));
+        contenidor_.resize(contenidorSize / cellSize, std::vector<std::set<T*>>(contenidorSize / cellSize));
     }
 
     /**
@@ -51,7 +51,7 @@ class Finder {
         return celles;
     }
 
-    void add(const T *t){
+    void add(T *t){
         // per cada cella on interseca t afegim t a aquella cella i guardem la coordenada
         std::set<std::pair<int, int>> coords = interseccioCelles(t->get_rect());
 
@@ -61,12 +61,12 @@ class Finder {
         }
     }
 
-    void update(const T *t) {
+    void update(T *t) {
         remove(t);
         add(t);
     }
 
-    void remove(const T *t) {
+    void remove(T *t) {
         // Eliminem t de les celles on estava
         auto it = coordenades_.find(t);
         assert(it != coordenades_.end());
@@ -93,8 +93,8 @@ class Finder {
      * @returns Un conjunt de punters a objectes que tenen un
      *          rectangle parcial o totalment dins de `rect`
      */
-    std::set<const T *> query(pro2::Rect qrect) const {
-        std::set<const T *> visible;
+    std::set<T *> query(pro2::Rect qrect) const {
+        std::set<T *> visible;
 
         // obtenim les celles on qrect observa
         std::set<std::pair<int, int>> coords = interseccioCelles(qrect);

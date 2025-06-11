@@ -68,7 +68,7 @@ void Mario::jump() {
 }
 
 void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
-    vector<Coin>& coins) {
+    set<Coin *> coins) {
     last_pos_ = pos_;
     if (window.is_key_down(jump_key_)) {
         jump();
@@ -99,14 +99,10 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
     }
 
     // Check if coins are collected
-    for (Coin& coin : coins) {
-        int dx = coin.pos().x - pos_.x;
-        int dy = coin.pos().y - pos_.y;
-
-        // Mirem si mario està dins la hitbox de la moneda per recolectar-la
-        if (interseccio_rectangles(coin.get_rect(), get_rect())) {
-            if (not coin.is_collected()) {
-                coin.set_collected();
+    for (auto coin : coins) {
+        if (interseccio_rectangles(coin->get_rect(), get_rect())) {
+            if (not coin->is_collected()) {
+                coin->set_collected();
                 collect_coin();
             }
         }

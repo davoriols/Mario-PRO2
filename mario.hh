@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include <set>
 #include "platform.hh"
 #include "window.hh"
 #include "coin.hh"
@@ -89,7 +90,7 @@ class Mario {
     void jump();
 
     void update(pro2::Window& window, const std::vector<Platform>& platforms,
-                std::vector<Coin>& coins);
+                std::set<Coin *> coins);
 
  private:
     static const std::vector<std::vector<int>> mario_sprite_normal_;

@@ -10,7 +10,6 @@
 
 class Game {
     Mario                 mario_;
-    Mario                 mario2_;
     std::vector<Platform> platforms_;
     Finder<Platform>      platFinder_;
 
