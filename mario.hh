@@ -96,7 +96,7 @@ class Mario {
                 std::set<Coin *> coins, std::vector<Feather>& feathers);
 
  private:
-    static const std::vector<std::vector<int>> mario_sprite_normal_;
+    static const std::vector<std::vector<std::vector<int>>> mario_sprite_normal_;
 
     static int coins_total_;
 

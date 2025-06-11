@@ -12,9 +12,11 @@ const int y = pro2::yellow;
 const int h = pro2::black;
 const int g = 0xaaaaaa;
 const int w = 0x8d573c;
+const int o = 0x00f9a931;
 
 // clang-format off
-const vector<vector<int>> Mario::mario_sprite_normal_ = {
+const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
+    {
     {_, _, _, r, r, r, r, r, _, _, _, _},
     {_, _, r, r, r, r, r, r, r, r, r, _},
     {_, _, h, h, h, s, s, h, s, _, _, _},
@@ -31,12 +33,32 @@ const vector<vector<int>> Mario::mario_sprite_normal_ = {
     {_, _, b, b, b, _, _, b, b, b, _, _},
     {_, w, w, w, _, _, _, _, w, w, w, _},
     {w, w, w, w, _, _, _, _, w, w, w, w},
-};
+    },
+    {
+    {_, _, _, _, _, _, _, r, r, r, r, r, _, _, _, _},
+    {_, _, _, _, _, _, r, r, r, r, r, r, r, r, r, _},
+    {_, _, _, _, _, _, h, h, h, s, s, h, s, _, _, _},
+    {_, _, _, _, _, h, s, h, s, s, s, h, s, s, s, _},
+    {_, _, _, _, _, h, s, h, h, s, s, s, h, s, s, s},
+    {_, _, _, _, _, h, h, s, s, s, s, h, h, h, h, _},
+    {_, _, _, _, _, o, o, s, s, s, s, s, s, s, _, _},
+    {_, _, _, _, o, o, r, r, b, r, r, r, _, _, _, _},
+    {_, _, _, o, o, r, r, r, b, r, r, b, r, r, r, _},
+    {_, _, o, o, r, r, r, r, b, b, b, b, r, r, r, r},
+    {_, _, o, o, g, g, r, b, y, b, b, y, b, r, g, g},
+    {_, _, o, o, g, g, g, b, b, b, b, b, b, g, g, g},
+    {_, _, o, o, g, g, b, b, b, b, b, b, b, b, g, g},
+    {_, o, o, o, o, o, b, b, b, _, _, b, b, b, _, _},
+    {o, o, o, o, o, w, w, w, _, _, _, _, w, w, w, _},
+    {o, _, o, _, w, w, w, w, _, _, _, _, w, w, w, w},
+    }
+    }
+;
 // clang-format on
 
 void Mario::paint(pro2::Window& window) const {
     const Pt top_left = {pos_.x - 6, pos_.y - 15};
-    paint_sprite(window, top_left, mario_sprite_normal_, looking_left_);
+    paint_sprite(window, top_left, mario_sprite_normal_[double_jump_], looking_left_);
 }
 
 void Mario::apply_physics_() {
