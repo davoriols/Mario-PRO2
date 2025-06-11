@@ -2,6 +2,7 @@
 #define GAME_HH
 
 #include <vector>
+#include "feather.hh"
 #include "finder.hh"
 #include "mario.hh"
 #include "platform.hh"
@@ -15,6 +16,8 @@ class Game {
 
     std::vector<Coin>     coins_;
     Finder<Coin>          coinFinder_;
+
+    std::vector<Feather>  feathers_; // Com tindrem poques feathers, no fem finder
 
     bool finished_;
     bool paused_ = false;

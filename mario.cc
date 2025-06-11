@@ -1,4 +1,5 @@
 #include "mario.hh"
+#include "feather.hh"
 #include "utils.hh"
 using namespace std;
 using namespace pro2;
@@ -65,12 +66,24 @@ void Mario::jump() {
         grounded_ = false;
         accel_time_ = 2;
     }
+    else if (not grounded_ and double_jump_) {
+        speed_.y = 0;
+        accel_.y = -6;
+        grounded_ = false;
+
+        // Eliminem una feather de les que hem agafat i la posem a no collected pq torni a apareixer
+        double_jump_feather_->set_collected(false);
+
+        double_jump_ = false;
+
+        accel_time_ = 2;
+    }
 }
 
 void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
-    set<Coin *> coins) {
+    set<Coin *> coins, vector<Feather>& feathers) {
     last_pos_ = pos_;
-    if (window.is_key_down(jump_key_)) {
+    if (window.was_key_pressed(jump_key_)) {
         jump();
     }
 
@@ -105,6 +118,15 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
                 coin->set_collected();
                 collect_coin();
             }
+        }
+    }
+
+    for (Feather& feather : feathers) {
+        if (interseccio_rectangles(feather.get_rect(), get_rect())) {
+            // Si agafem una fulla
+            feather.set_collected(true);
+            double_jump_ = true;
+            double_jump_feather_ = &feather;
         }
     }
 }

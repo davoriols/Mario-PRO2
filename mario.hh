@@ -7,6 +7,7 @@
 #include "platform.hh"
 #include "window.hh"
 #include "coin.hh"
+#include "feather.hh"
 
 class Mario {
  private:
@@ -25,6 +26,8 @@ class Mario {
     bool grounded_ = false;
 	bool looking_left_ = false;
 
+	bool double_jump_ = false;
+	Feather* double_jump_feather_;
 	/**
      * @brief guardem cuantes monedes ha recollit cada mario
      */
@@ -90,7 +93,7 @@ class Mario {
     void jump();
 
     void update(pro2::Window& window, const std::vector<Platform>& platforms,
-                std::set<Coin *> coins);
+                std::set<Coin *> coins, std::vector<Feather>& feathers);
 
  private:
     static const std::vector<std::vector<int>> mario_sprite_normal_;

@@ -16,6 +16,9 @@ Game::Game(int width, int height)
           Coin({50, 200}),
       },
       coinFinder_(),
+      feathers_{
+          Feather({70, 200})
+      },
       finished_(false) {
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
@@ -54,7 +57,7 @@ void Game::update_objects(pro2::Window& window) {
     // Pasem només les monedes visibles
     std::set<Coin *> coinVisibles = coinFinder_.query(window.camera_rect());
 
-    mario_.update(window, platforms_, coinVisibles);
+    mario_.update(window, platforms_, coinVisibles, feathers_);
 
     for (Coin& coin :coins_) {
         coin.oscillar_();
@@ -97,17 +100,25 @@ void Game::update(pro2::Window& window) {
 void Game::paint(pro2::Window& window) {
     window.clear(sky_blue);
 
+    // Dibuixem plataformes
     std::set<Platform *> platVisibles = platFinder_.query(window.camera_rect());
 
     for (auto plat : platVisibles) {
         plat->paint(window);
     }
 
+    // Dibuixem monedes
     std::set<Coin *> coinVisibles = coinFinder_.query(window.camera_rect());
 
     for (auto coin : coinVisibles) {
         coin->paint(window);
     }
+
+    // Dibuixem feathers
+    for (auto feather : feathers_) {
+        feather.paint(window);
+    }
+
 
     mario_.paint(window);
 
