@@ -19,6 +19,11 @@ Game::Game(int width, int height)
       feathers_{
           Feather({70, 200})
       },
+      checkpoints_{
+          Checkpoint({width / 2, 200}),
+          Checkpoint({50, 200}),
+          Checkpoint({500, 200})
+      },
       finished_(false) {
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
@@ -57,7 +62,7 @@ void Game::update_objects(pro2::Window& window) {
     // Pasem només les monedes visibles
     std::set<Coin *> coinVisibles = coinFinder_.query(window.camera_rect());
 
-    mario_.update(window, platforms_, coinVisibles, feathers_);
+    mario_.update(window, platforms_, coinVisibles, feathers_, checkpoints_);
 
     for (Coin& coin :coins_) {
         coin.oscillar_();
@@ -117,6 +122,11 @@ void Game::paint(pro2::Window& window) {
     // Dibuixem feathers
     for (auto feather : feathers_) {
         feather.paint(window);
+    }
+
+    // Dibuixem checkpoints
+    for (auto checkpoint : checkpoints_) {
+        checkpoint.paint(window);
     }
 
 

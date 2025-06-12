@@ -7,17 +7,19 @@
 #include "mario.hh"
 #include "platform.hh"
 #include "window.hh"
+#include "checkpoint.hh"
 #include "coin.hh"
 
 class Game {
-    Mario                 mario_;
-    std::vector<Platform> platforms_;
-    Finder<Platform>      platFinder_;
+    Mario                    mario_;
+    std::vector<Platform>    platforms_;
+    Finder<Platform>         platFinder_;
 
-    std::vector<Coin>     coins_;
-    Finder<Coin>          coinFinder_;
+    std::vector<Coin>        coins_;
+    Finder<Coin>             coinFinder_;
 
-    std::vector<Feather>  feathers_; // Com tindrem poques feathers, no fem finder
+    std::vector<Feather>     feathers_; // Com tindrem poques feathers, no fem finder
+    std::vector<Checkpoint>  checkpoints_; // Com tindrem pocs checkpoints, no fem finder
 
     bool finished_;
     bool paused_ = false;

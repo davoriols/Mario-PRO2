@@ -8,6 +8,7 @@
 #include "window.hh"
 #include "coin.hh"
 #include "feather.hh"
+#include "checkpoint.hh"
 
 class Mario {
  private:
@@ -26,8 +27,17 @@ class Mario {
     bool grounded_ = false;
 	bool looking_left_ = false;
 
+	/**
+     * @brief Variables per fer un doublejump
+     */
 	bool double_jump_ = false;
 	Feather* double_jump_feather_;
+
+	/**
+     * @brief Variables per fer un doublejump
+     */
+    Checkpoint* currentcheckpoint_;
+
 	/**
      * @brief guardem cuantes monedes ha recollit cada mario
      */
@@ -41,7 +51,10 @@ class Mario {
       last_pos_(pos),
       jump_key_(jump_key),
       left_key_(left_key),
-      right_key_(right_key) {}
+      right_key_(right_key)
+      {
+          currentcheckpoint_ = NULL;
+      }
 
     void paint(pro2::Window& window) const;
 
@@ -93,7 +106,8 @@ class Mario {
     void jump();
 
     void update(pro2::Window& window, const std::vector<Platform>& platforms,
-                std::set<Coin *> coins, std::vector<Feather>& feathers);
+                std::set<Coin *> coins, std::vector<Feather>& feathers,
+                std::vector<Checkpoint>& checkpoints);
 
  private:
     static const std::vector<std::vector<std::vector<int>>> mario_sprite_normal_;

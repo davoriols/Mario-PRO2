@@ -1,4 +1,5 @@
 #include "mario.hh"
+#include "checkpoint.hh"
 #include "feather.hh"
 #include "utils.hh"
 using namespace std;
@@ -34,6 +35,7 @@ const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
     {_, w, w, w, _, _, _, _, w, w, w, _},
     {w, w, w, w, _, _, _, _, w, w, w, w},
     },
+    // Sprite per quan aconsegueix una feather
     {
     {_, _, _, _, _, _, _, r, r, r, r, r, _, _, _, _},
     {_, _, _, _, _, _, r, r, r, r, r, r, r, r, r, _},
@@ -62,6 +64,7 @@ void Mario::paint(pro2::Window& window) const {
 }
 
 void Mario::apply_physics_() {
+
     if (grounded_) {
         speed_.y = 0;
         accel_.y = 0;
@@ -103,7 +106,7 @@ void Mario::jump() {
 }
 
 void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
-    set<Coin *> coins, vector<Feather>& feathers) {
+    set<Coin *> coins, vector<Feather>& feathers, vector<Checkpoint>& checkpoints) {
     last_pos_ = pos_;
     if (window.was_key_pressed(jump_key_)) {
         jump();
@@ -120,12 +123,22 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
         looking_left_ = speed_.x < 0;
     }
 
+    // Mirem si hem caigut del escenari
+    if (pos_.y > 1000) {
+        pos_.y = currentcheckpoint_->pos().y - 10;
+        pos_.x = currentcheckpoint_->pos().x;
+        speed_.y = 0;
+        accel_.y = 0;
+        window.set_camera_topleft({pos_.x - window.width() / 2, pos_.y - window.height() / 2});
+    }
+
     // Apply acceleration and speed
     apply_physics_();
 
     // Check position
     set_grounded(false);
 
+    // Mirem colisions amb plataformes
     for (const Platform& platform : platforms) {
         if (platform.has_crossed_floor_downwards(last_pos_, pos_)) {
             set_grounded(true);
@@ -143,12 +156,23 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
         }
     }
 
+    // Mirem colisions amb feathers
     for (Feather& feather : feathers) {
         if (interseccio_rectangles(feather.get_rect(), get_rect())) {
             // Si agafem una fulla
             feather.set_collected(true);
             double_jump_ = true;
             double_jump_feather_ = &feather;
+        }
+    }
+
+    // Mirem colisions amb feathers
+    for (Checkpoint& checkpoint : checkpoints) {
+        if (interseccio_rectangles(checkpoint.get_rect(), get_rect())) {
+            // si fem un checkpoint, desactivem l'anterior i activem el nou
+            if (currentcheckpoint_ != NULL) currentcheckpoint_->set_collected(false);
+            checkpoint.set_collected(true);
+            currentcheckpoint_ = &checkpoint;
         }
     }
 }

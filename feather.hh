@@ -5,10 +5,9 @@
 #include "window.hh"
 
 /**
- * @class Coin
+ * @class Feather
  *
- * La clase 'Coin' es dedica a generar monedes. Implementa un contador per les monedes totals, i
- * la capacitat d'osicil·lar com a animació.
+ * Afegeix la habilitat de fer un doble salt
  */
 class Feather {
  private:
@@ -22,30 +21,24 @@ class Feather {
  public:
     Feather(pro2::Pt pos) : pos_(pos) {}
 
-    /**
-     * @brief actualitza la posició de la moneda per que oscil·li
-     */
-    void oscillar_();
-
     void paint(pro2::Window& window) const;
 
     /**
-     * @brief retorna la posició de la moneda
+     * @brief retorna la posició del feather
      */
     pro2::Pt pos() const {
         return pos_;
     }
 
     /**
-     * @brief mètode per actualitzar l'estat de la moneda
+     * @brief mètode per actualitzar l'estat del feather
      */
     void set_collected(bool collected) {
         collected_ = collected;
     }
 
     /**
-     * @brief retorna el rectangle que conte la moneda
-     * Com totes les monedes tenen el mateix sprite, el rectangle és el següent
+     * @brief retorna el rectangle que conte el feather
      */
     pro2::Rect get_rect() const {
         return {pos_.x - 9, pos_.y - 9, pos_.x + 8, pos_.y + 8};
