@@ -12,6 +12,7 @@
 
 class Game {
     Mario                    mario_;
+    pro2::Pt                 spawn_ = {200, 150};
     std::vector<Platform>    platforms_;
     Finder<Platform>         platFinder_;
 

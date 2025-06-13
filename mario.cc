@@ -54,13 +54,16 @@ const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
     {o, o, o, o, o, w, w, w, _, _, _, _, w, w, w, _},
     {o, _, o, _, w, w, w, w, _, _, _, _, w, w, w, w},
     }
-    }
-;
+    };
+
 // clang-format on
 
 void Mario::paint(pro2::Window& window) const {
     const Pt top_left = {pos_.x - 6, pos_.y - 15};
     paint_sprite(window, top_left, mario_sprite_normal_[double_jump_], looking_left_);
+
+    // Dibuixem el contador de les vides
+    lives_->paint(window);
 }
 
 void Mario::apply_physics_() {
@@ -123,13 +126,9 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
         looking_left_ = speed_.x < 0;
     }
 
-    // Mirem si hem caigut del escenari
+    // Mirem si hem caigut del escenari i eliminem una vida
     if (pos_.y > 1000) {
-        pos_.y = currentcheckpoint_->pos().y - 10;
-        pos_.x = currentcheckpoint_->pos().x;
-        speed_.y = 0;
-        accel_.y = 0;
-        window.set_camera_topleft({pos_.x - window.width() / 2, pos_.y - window.height() / 2});
+        respawn(window);
     }
 
     // Apply acceleration and speed

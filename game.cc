@@ -132,11 +132,4 @@ void Game::paint(pro2::Window& window) {
 
     mario_.paint(window);
 
-    // Pintem un marc
-    paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().top);
-    paint_hline(window, window.camera_rect().left, window.camera_rect().right, window.camera_rect().bottom - 1);
-
-    paint_vline(window, window.camera_rect().left, window.camera_rect().top, window.camera_rect().bottom);
-    paint_vline(window, window.camera_rect().right - 1, window.camera_rect().top, window.camera_rect().bottom);
-
 }

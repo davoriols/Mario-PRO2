@@ -43,6 +43,17 @@ void paint_sprite(pro2::Window&                        window,
                   bool                                 mirror);
 
 /**
+ * @brief Dibuixa un rectangle en la pantalla
+ *
+ * @param window Finestra a la que pintar
+ * @param rect   Rectangle que volem dibuixar
+ * @param color  Color del rectangle
+ */
+void paint_rectangle(pro2::Window&                     window,
+                     pro2::Rect                        rect,
+                     pro2::Color                       color = pro2::black);
+
+/**
  * @brief Determina si dos rectanles estan tocant-se
  *
  * @param r1     Rectangle 1
