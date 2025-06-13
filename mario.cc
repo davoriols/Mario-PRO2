@@ -35,6 +35,25 @@ const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
     {_, w, w, w, _, _, _, _, w, w, w, _},
     {w, w, w, w, _, _, _, _, w, w, w, w},
     },
+    // Sprite quan salta
+    {
+    {_, _, _, _, _, _, _, _, _, _, _, _, _, _, g, g, g},
+    {_, _, _, _, _, _, r, r, r, r, r, r, _, _, g, g, g},
+    {_, _, _, _, _, r, r, r, r, r, r, r, r, r, r, g, g},
+    {_, _, _, _, _, h, h, h, h, s, s, h, s, _, r, r, r},
+    {_, _, _, _, h, s, s, h, s, s, s, h, s, s, s, r, r},
+    {_, _, _, _, h, s, s, h, h, s, s, s, h, s, s, s, r},
+    {_, _, _, _, h, h, s, s, s, s, s, h, h, h, h, h, _},
+    {_, _, _, _, _, _, s, s, s, s, s, s, s, s, h, _, _},
+    {_, _, r, r, r, r, r, b, r, r, r, b, _, _, _, _, _},
+    {_, r, r, r, r, r, r, r, b, r, r, r, b, _, _, _, w},
+    {g, g, r, r, r, r, r, r, b, b, b, b, b, _, _, _, w},
+    {g, g, g, _, _, b, r, b, b, b, y, b, y, b, w, w, w},
+    {_, g, _, w, _, b, b, b, b, b, b, b, b, b, w, w, w},
+    {_, _, w, w, w, b, b, b, b, b, b, b, b, b, w, w, w},
+    {_, w, w, w, b, b, b, b, b, b, b, _, _, _, _, _, _},
+    {_, w, _, _, b, b, b, b, _, _, _, _, _, _, _, _, _},
+    },
     // Sprite per quan aconsegueix una feather
     {
     {_, _, _, _, _, _, _, r, r, r, r, r, _, _, _, _},
@@ -53,14 +72,33 @@ const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
     {_, o, o, o, o, o, b, b, b, _, _, b, b, b, _, _},
     {o, o, o, o, o, w, w, w, _, _, _, _, w, w, w, _},
     {o, _, o, _, w, w, w, w, _, _, _, _, w, w, w, w},
-    }
+    },
+    // Sprite quan salta amb feather
+    {
+    {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, g, g, g},
+    {_, _, _, _, _, _, _, _, _, _, _, r, r, r, r, r, r, _, _, g, g, g},
+    {_, _, _, _, _, _, _, _, _, _, r, r, r, r, r, r, r, r, r, r, g, g},
+    {_, _, _, _, _, _, _, _, _, _, h, h, h, h, s, s, h, s, _, r, r, r},
+    {_, _, _, _, _, _, _, _, _, h, s, s, h, s, s, s, h, s, s, s, r, r},
+    {_, _, _, _, _, _, _, _, _, h, s, s, h, h, s, s, s, h, s, s, s, r},
+    {_, _, _, _, _, _, _, _, _, h, h, s, s, s, s, s, h, h, h, h, h, _},
+    {_, _, _, _, _, o, o, o, o, o, o, s, s, s, s, s, s, s, s, h, _, _},
+    {_, _, _, o, o, o, o, r, r, r, r, r, b, r, r, r, b, _, _, _, _, _},
+    {_, _, o, o, o, o, r, r, r, r, r, r, r, b, r, r, r, b, _, _, _, w},
+    {_, o, o, o, o, g, g, r, r, r, r, r, r, b, b, b, b, b, _, _, _, w},
+    {o, o, o, o, o, g, g, g, o, o, b, r, b, b, b, y, b, y, b, w, w, w},
+    {o, o, o, o, o, o, g, o, w, o, b, b, b, b, b, b, b, b, b, w, w, w},
+    {_, _, _, _, _, _, _, w, w, w, b, b, b, b, b, b, b, b, b, w, w, w},
+    {_, _, _, _, _, _, w, w, w, b, b, b, b, b, b, b, _, _, _, _, _, _},
+    {_, _, _, _, _, _, w, _, _, b, b, b, b, _, _, _, _, _, _, _, _, _},
+    },
     };
 
 // clang-format on
 
 void Mario::paint(pro2::Window& window) const {
     const Pt top_left = {pos_.x - 6, pos_.y - 15};
-    paint_sprite(window, top_left, mario_sprite_normal_[double_jump_], looking_left_);
+    paint_sprite(window, top_left, mario_sprite_normal_[double_jump_*2 + not grounded_], looking_left_);
 
     // Dibuixem el contador de les vides
     lives_->paint(window);

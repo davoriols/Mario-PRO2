@@ -5,10 +5,10 @@
 using namespace pro2;
 
 Game::Game(int width, int height)
-    : mario_({width / 2, 150}, Keys::Up, Keys::Left, Keys::Right),
+    : mario_({80, 150}, Keys::Up, Keys::Left, Keys::Right),
       platforms_{
-          Platform(100, 300, 200, 211),
-          Platform(0, 200, 250, 261),
+          Platform(-100, 200, 250, 1000),
+          Platform(250, 500, 250, 261),
           Platform(250, 400, 150, 161),
       },
       platFinder_(),
@@ -22,10 +22,10 @@ Game::Game(int width, int height)
       },
       coinFinder_(),
       feathers_{
-          Feather({70, 200})
+          Feather({170, 200})
       },
       checkpoints_{
-          Checkpoint({width / 2, 200}),
+          Checkpoint({80, 250}),
           Checkpoint({50, 200}),
           Checkpoint({500, 200})
       },

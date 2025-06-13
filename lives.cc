@@ -92,10 +92,10 @@ void Lives::paint(pro2::Window& window) {
     }
     if (lives_left_ == 0) {
         paint_rectangle(window, window.camera_rect(), pro2::black);
-        const Pt gameover_top_left = {window.camera_center().x - 51, window.camera_center().y - 20};
+        const Pt gameover_top_left = {window.camera_center().x - 51, window.camera_center().y - 40};
         paint_sprite(window, gameover_top_left, game_over_, false);
 
-        const Pt message_top_left = {window.camera_center().x - 51, window.camera_center().y + 80};
+        const Pt message_top_left = {window.camera_center().x - 51, window.camera_center().y + 40};
         paint_sprite(window, message_top_left, message_, false);
 
         if (window.was_key_pressed(Keys::Return)) {
