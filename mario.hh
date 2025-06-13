@@ -45,7 +45,7 @@ class Mario {
     /**
         * @brief Comptador per les vides
         */
-    Lives* lives_ = new Lives(1);
+    Lives* lives_ = new Lives(3);
 
     /**
         * @brief Variables per les plataformes de gel

@@ -7,22 +7,19 @@ using namespace pro2;
 Game::Game(int width, int height)
     : mario_({80, 150}, Keys::Up, Keys::Left, Keys::Right),
       platforms_{
+          // Spawn
           Platform(-100, 200, 250, 1000),
-          Platform(250, 500, 250, 261),
-          Platform(250, 400, 150, 161),
       },
       platFinder_(),
       ices_{
           Ice(100, 227, 100, 116)
       },
       iceFinder_(),
-      coins_{
-          Coin({150, 172}),
-          Coin({50, 200}),
-      },
+      coins_{},
       coinFinder_(),
       feathers_{
-          Feather({170, 200})
+          Feather({170, 200}),
+          Feather({270, 200})
       },
       checkpoints_{
           Checkpoint({80, 250}),
@@ -30,11 +27,24 @@ Game::Game(int width, int height)
           Checkpoint({500, 200})
       },
       finished_(false) {
+
+
+    // Plataformes salt simples
+    platforms_.push_back(Platform(250, 350, 250, 261));
+    platforms_.push_back(Platform(400, 500, 250, 261));
+    platforms_.push_back(Platform(550, 650, 250, 261));
+
+    coins_.push_back(Coin({225, 180}));
+    coins_.push_back(Coin({375, 180}));
+    coins_.push_back(Coin({525, 180}));
+    coins_.push_back(Coin({675, 180}));
+
+    platforms_.push_back(Platform(700, 1000, 250, 1000));
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
-            platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
-            coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
-            coins_.push_back(Coin({230 + i * 200 + 100, 87 + 50 * j}));
+            // platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
+            // coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
+            // coins_.push_back(Coin({230 + i * 200 + 100, 87 + 50 * j}));
         }
     }
 
