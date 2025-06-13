@@ -11,6 +11,7 @@
 #include "feather.hh"
 #include "checkpoint.hh"
 #include "lives.hh"
+#include "ice.hh"
 
 class Mario {
  private:
@@ -44,12 +45,17 @@ class Mario {
     /**
         * @brief Comptador per les vides
         */
-    Lives* lives_ = new Lives();
+    Lives* lives_ = new Lives(1);
 
-	/**
+    /**
+        * @brief Variables per les plataformes de gel
+        */
+    bool iced_ = false;
+
+    /**
      * @brief guardem cuantes monedes ha recollit cada mario
      */
-    int coins_collected_ = 0;
+    int coins_collected_ = 3;
 
 	void apply_physics_();
 
@@ -77,9 +83,10 @@ class Mario {
 
     void respawn(pro2::Window& window) {
 
+        lives_->eliminar_vides();
         // Si no queden vides tornem al spawn original
         // Mirem que sigui 1 pq es abans que restem la vida
-        if (lives_->lives_left() == 1) {
+        if (lives_->lives_left() == 0) {
             pos_.x = spawn_.x;
             pos_.y = spawn_.y;
         }
@@ -95,7 +102,6 @@ class Mario {
         double_jump_ = false;
         double_jump_feather_->set_collected(false);
 
-        lives_->eliminar_vides();
     }
 
     bool is_grounded() const {
@@ -137,8 +143,8 @@ class Mario {
 
     void jump();
 
-    void update(pro2::Window& window, const std::vector<Platform>& platforms,
-                std::set<Coin *> coins, std::vector<Feather>& feathers,
+    void update(pro2::Window& window, const std::set<Platform *> platforms,
+                std::set<Coin *> coins, std::set<Ice *> ices, std::vector<Feather>& feathers,
                 std::vector<Checkpoint>& checkpoints);
 
  private:

@@ -4,6 +4,7 @@
 #include <vector>
 #include "feather.hh"
 #include "finder.hh"
+#include "ice.hh"
 #include "mario.hh"
 #include "platform.hh"
 #include "window.hh"
@@ -13,8 +14,12 @@
 class Game {
     Mario                    mario_;
     pro2::Pt                 spawn_ = {200, 150};
+
     std::vector<Platform>    platforms_;
     Finder<Platform>         platFinder_;
+
+    std::vector<Ice>         ices_;
+    Finder<Ice>              iceFinder_;
 
     std::vector<Coin>        coins_;
     Finder<Coin>             coinFinder_;

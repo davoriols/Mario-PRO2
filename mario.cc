@@ -94,6 +94,8 @@ void Mario::jump() {
         grounded_ = false;
         accel_time_ = 2;
     }
+
+    // Mirem si estem fent un double jump
     else if (not grounded_ and double_jump_) {
         speed_.y = 0;
         accel_.y = -6;
@@ -108,15 +110,16 @@ void Mario::jump() {
     }
 }
 
-void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
-    set<Coin *> coins, vector<Feather>& feathers, vector<Checkpoint>& checkpoints) {
+void Mario::update(pro2::Window& window, const set<Platform *> platforms,
+    set<Coin *> coins, set<Ice *> ices, vector<Feather>& feathers, vector<Checkpoint>& checkpoints) {
     last_pos_ = pos_;
     if (window.was_key_pressed(jump_key_)) {
         jump();
     }
 
     // Velocitat horitzontal
-    speed_.x = 0;
+    if (iced_) speed_.x = looking_left_*(-1)* 3 + (not looking_left_)* 3;
+    else speed_.x = 0;
     if (window.is_key_down(left_key_)) {
         speed_.x = -4;
     } else if (window.is_key_down(right_key_)) {
@@ -125,6 +128,7 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
     if (speed_.x != 0) {
         looking_left_ = speed_.x < 0;
     }
+
 
     // Mirem si hem caigut del escenari i eliminem una vida
     if (pos_.y > 1000) {
@@ -138,10 +142,20 @@ void Mario::update(pro2::Window& window, const vector<Platform>& platforms,
     set_grounded(false);
 
     // Mirem colisions amb plataformes
-    for (const Platform& platform : platforms) {
-        if (platform.has_crossed_floor_downwards(last_pos_, pos_)) {
+    for (auto platform : platforms) {
+        if (platform->has_crossed_floor_downwards(last_pos_, pos_)) {
             set_grounded(true);
-            set_y(platform.top());
+            iced_ = false;
+            set_y(platform->top());
+        }
+    }
+
+    // Mirem colisions amb ice
+    for (auto ice : ices) {
+        if (ice->has_crossed_floor_downwards(last_pos_, pos_)) {
+            set_grounded(true);
+            iced_ = true;
+            set_y(ice->top());
         }
     }
 

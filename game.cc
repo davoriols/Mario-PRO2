@@ -1,5 +1,6 @@
 #include "game.hh"
 #include "coin.hh"
+#include "platform.hh"
 #include "utils.hh"
 using namespace pro2;
 
@@ -11,6 +12,10 @@ Game::Game(int width, int height)
           Platform(250, 400, 150, 161),
       },
       platFinder_(),
+      ices_{
+          Ice(100, 227, 100, 116)
+      },
+      iceFinder_(),
       coins_{
           Coin({150, 172}),
           Coin({50, 200}),
@@ -38,6 +43,11 @@ Game::Game(int width, int height)
         platFinder_.add(&plat);
     }
 
+    // I cada ice
+    for (Ice& ice : ices_) {
+        iceFinder_.add(&ice);
+    }
+
     // I cada moneda
     for (Coin& coin : coins_) {
         coinFinder_.add(&coin);
@@ -61,8 +71,12 @@ void Game::update_objects(pro2::Window& window) {
 
     // Pasem només les monedes visibles
     std::set<Coin *> coinVisibles = coinFinder_.query(window.camera_rect());
+    // Pasem només les plataformes visibles
+    std::set<Platform *> platVisibles = platFinder_.query(window.camera_rect());
+    // Pasem només les ices visibles
+    std::set<Ice *> iceVisibles = iceFinder_.query(window.camera_rect());
 
-    mario_.update(window, platforms_, coinVisibles, feathers_, checkpoints_);
+    mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathers_, checkpoints_);
 
     for (Coin& coin :coins_) {
         coin.oscillar_();
@@ -110,6 +124,13 @@ void Game::paint(pro2::Window& window) {
 
     for (auto plat : platVisibles) {
         plat->paint(window);
+    }
+
+    // Dibuixem ices
+    std::set<Ice *> iceVisibles = iceFinder_.query(window.camera_rect());
+
+    for (auto ice : iceVisibles) {
+        ice->paint(window);
     }
 
     // Dibuixem monedes

@@ -14,7 +14,7 @@ class Lives {
     /**
      * @brief variabla que guarda les vides amb les que comença el mario
      */
-    int lives_inicials_ = 1;
+    int lives_inicials_;
 
     /**
      * @brief variabla que guarda les vides que li queden al mario
@@ -22,7 +22,7 @@ class Lives {
     int lives_left_ = lives_inicials_;
 
  public:
-    Lives() {}
+    Lives(int lives) : lives_inicials_(lives) {}
 
     void paint(pro2::Window& window);
 
