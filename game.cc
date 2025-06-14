@@ -11,14 +11,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
           // Spawn
           Platform(-300, 200, 250, 1000),
       },
-      platFinder_(),
-      ices_{},
-      iceFinder_(),
-      coins_{},
-      coinFinder_(),
-      feathers_{},
-      feathFinder_(),
-      checkpoints_{},
+      end_({4200, 175}),
       finished_(false) {
 
     // Inicialitzem el nivell
@@ -80,7 +73,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
     checkpoints_.push_back(Checkpoint({3200, 275}));
 
     // Feather + ice
-    feathers_.push_back(Feather({3275, 250}));
+    feathers_.push_back(Feather({3275, 260}));
 
     ices_.push_back(Ice(3375, 3550, 175, 191));
     feathers_.push_back(Feather({3525, 160}));
@@ -88,10 +81,11 @@ Game::Game(int width, int height, pro2::Pt spawn)
     ices_.push_back(Ice(3375, 3550, 75, 91));
     feathers_.push_back(Feather({3400, 60}));
 
-    ices_.push_back(Ice(3375, 3550, -25, -9));
-    feathers_.push_back(Feather({3525, -40}));
+    ices_.push_back(Ice(3375, 3710, -25, -9));
+    feathers_.push_back(Feather({3690, -40}));
 
-    coins_.push_back(Coin({3500, -40}));
+
+    platforms_.push_back(Platform(3900, 4500, 175, 1000));
 
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
@@ -211,8 +205,10 @@ void Game::paint(pro2::Window& window) {
     }
 
     // Dibuixem feathers
-    for (auto feather : feathers_) {
-        feather.paint(window);
+    std::set<Feather *> feathVisibles = feathFinder_.query(window.camera_rect());
+
+    for (auto feather : feathVisibles) {
+        feather->paint(window);
     }
 
     // Dibuixem checkpoints
@@ -220,6 +216,7 @@ void Game::paint(pro2::Window& window) {
         checkpoint.paint(window);
     }
 
+    end_.paint(window);
 
     mario_.paint(window);
 

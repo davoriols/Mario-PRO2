@@ -14,7 +14,7 @@ class Feather {
     pro2::Pt pos_;
 
     /**
-     * @brief variabla que guarda si la moneda ha sigut recollida
+     * @brief variabla que guarda si la feather ha sigut recollida
      */
     bool collected_ = false;
 

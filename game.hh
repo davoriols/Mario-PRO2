@@ -10,6 +10,7 @@
 #include "window.hh"
 #include "checkpoint.hh"
 #include "coin.hh"
+#include "end.hh"
 
 class Game {
     pro2::Pt                 spawn_;
@@ -26,6 +27,8 @@ class Game {
 
     std::vector<Feather>     feathers_;
     Finder<Feather>          feathFinder_;
+
+    End                      end_;
 
     std::vector<Checkpoint>  checkpoints_; // Com tindrem pocs checkpoints, no fem finder
 

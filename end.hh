@@ -1,0 +1,70 @@
+#ifndef END_HH
+#define END_HH
+
+#include <vector>
+#include "window.hh"
+
+/**
+ * @class Feather
+ *
+ * Clase encarregada de que es pugui guanyar
+ */
+class End {
+ private:
+    pro2::Pt pos_;
+
+    /**
+     * @brief variabla que guarda si la moneda ha sigut recollida
+     */
+    bool collected_ = false;
+
+    /**
+     * @brief Dades necessaries per guardar la posició de la feather
+     * quan oscil·la.
+     *
+     * Guardem una coord y decimal per poder assolir acceleracions
+     * més baixes que 1. Aquest valor es convertit a enter quan
+     * determinem la posició
+     *
+     */
+    int oscil_time_ = 20;
+    double oscil_vel_ = 0.3;
+    double decimal_position_ = pos_.y;
+
+ public:
+    End(pro2::Pt pos) : pos_(pos) {}
+
+    void paint(pro2::Window& window) const;
+
+    /**
+     * @brief actualitza la posició de la feather per que oscil·li
+     */
+    void oscillar_();
+
+    /**
+     * @brief retorna la posició del feather
+     */
+    pro2::Pt pos() const {
+        return pos_;
+    }
+
+    /**
+     * @brief mètode per actualitzar l'estat del feather
+     */
+    void set_collected(bool collected) {
+        collected_ = collected;
+    }
+
+    /**
+     * @brief retorna el rectangle que conte el feather
+     */
+    pro2::Rect get_rect() const {
+        return {pos_.x - 9, pos_.y - 79, pos_.x + 8, pos_.y};
+    }
+
+ private:
+    static const std::vector<std::vector<int>> castle_;
+};
+
+
+#endif
