@@ -12,8 +12,8 @@
 #include "coin.hh"
 
 class Game {
+    pro2::Pt                 spawn_;
     Mario                    mario_;
-    pro2::Pt                 spawn_ = {200, 150};
 
     std::vector<Platform>    platforms_;
     Finder<Platform>         platFinder_;
@@ -35,7 +35,7 @@ class Game {
     void update_camera(pro2::Window& window);
 
  public:
-    Game(int width, int height);
+    Game(int width, int height, pro2::Pt spawn);
 
     void update(pro2::Window& window);
     void paint(pro2::Window& window);

@@ -1,11 +1,14 @@
 #include "game.hh"
 #include "coin.hh"
+#include "feather.hh"
 #include "platform.hh"
 #include "utils.hh"
 using namespace pro2;
 
-Game::Game(int width, int height)
-    : mario_({80, 150}, Keys::Up, Keys::Left, Keys::Right),
+// guardo temporalment el spawn, que el vaig movent per probar diferents parts del nivell
+
+Game::Game(int width, int height, pro2::Pt spawn)
+    : mario_(spawn, Keys::Up, Keys::Left, Keys::Right),
       platforms_{
           // Spawn
           Platform(-100, 200, 250, 1000),
@@ -18,8 +21,6 @@ Game::Game(int width, int height)
       coins_{},
       coinFinder_(),
       feathers_{
-          Feather({170, 200}),
-          Feather({270, 200})
       },
       checkpoints_{
           Checkpoint({80, 250}),
@@ -39,7 +40,36 @@ Game::Game(int width, int height)
     coins_.push_back(Coin({525, 180}));
     coins_.push_back(Coin({675, 180}));
 
+
+    // Introducció Feathers
     platforms_.push_back(Platform(700, 1000, 250, 1000));
+
+    platforms_.push_back(Platform(1025, 1125, 300, 311));
+    feathers_.push_back(Feather({1075, 280}));
+
+    coins_.push_back(Coin({1065, 125}));
+    platforms_.push_back(Platform(1080, 1300, 150, 161));
+
+    checkpoints_.push_back(Checkpoint({1125, 150}));
+
+
+    // Feather part 2 introducció ice
+    feathers_.push_back(Feather({1225, 130}));
+    coins_.push_back(Coin({1375, 140}));
+    platforms_.push_back(Platform(1450, 1600, 150, 161));
+
+    feathers_.push_back(Feather({1525, 130}));
+    coins_.push_back(Coin({1675, 140}));
+
+    ices_.push_back(Ice(1740, 1915, 150, 166));
+
+    for (int i = 0; i <= 10; ++i) coins_.push_back(Coin({1750 + 16*i, 135}));
+
+    platforms_.push_back(Platform(1925, 2100, 275, 286));
+
+    // feather parkour
+    checkpoints_.push_back(Checkpoint({1975, 275}));
+
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
             // platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
@@ -88,9 +118,9 @@ void Game::update_objects(pro2::Window& window) {
 
     mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathers_, checkpoints_);
 
-    for (Coin& coin :coins_) {
-        coin.oscillar_();
-    }
+    for (Coin& coin :coins_) coin.oscillar_();
+
+    for (Feather& feather : feathers_) feather.oscillar_();
 }
 
 void Game::update_camera(pro2::Window& window) {
@@ -98,8 +128,8 @@ void Game::update_camera(pro2::Window& window) {
     const Pt cam = window.camera_center();
 
     const int left = cam.x - window.width() / 4;
-    const int right = cam.x + window.width() / 4;
-    const int top = cam.y - window.height() / 4;
+    const int right = cam.x + window.width() / 6;
+    const int top = cam.y - window.height() / 6;
     const int bottom = cam.y + window.height() / 4;
 
     int dx = 0, dy = 0;

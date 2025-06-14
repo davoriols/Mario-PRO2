@@ -35,12 +35,12 @@ class Mario {
      * @brief Variables per fer un doublejump
      */
 	bool double_jump_ = false;
-	Feather* double_jump_feather_;
+	Feather* double_jump_feather_ = NULL;
 
 	/**
      * @brief Variables per fer un doublejump
      */
-    Checkpoint* currentcheckpoint_;
+    Checkpoint* currentcheckpoint_ = NULL;
 
     /**
         * @brief Comptador per les vides
@@ -86,7 +86,7 @@ class Mario {
         lives_->eliminar_vides();
         // Si no queden vides tornem al spawn original
         // Mirem que sigui 1 pq es abans que restem la vida
-        if (lives_->lives_left() == 0) {
+        if (lives_->lives_left() == 0 or currentcheckpoint_ == NULL) {
             pos_.x = spawn_.x;
             pos_.y = spawn_.y;
         }

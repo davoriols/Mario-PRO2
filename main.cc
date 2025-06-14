@@ -12,7 +12,13 @@ int main() {
     pro2::Window window("Mario Pro 2", WIDTH, HEIGHT, ZOOM);
     window.set_fps(FPS);
 
-    Game game(WIDTH, HEIGHT);
+    // He afegit spawn temporalment, ho haig de treure
+    // pro2::Pt spawn = {1475, 100};
+    pro2::Pt spawn = {80, 150};
+    window.set_camera_topleft({spawn.x - WIDTH / 2, spawn.y - HEIGHT / 2});
+    // Aixo entre mig sha de treure
+    Game game(WIDTH, HEIGHT, spawn);
+
 
     while (window.next_frame() && !game.is_finished()) {
         game.update(window);

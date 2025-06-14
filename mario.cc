@@ -106,6 +106,10 @@ void Mario::paint(pro2::Window& window) const {
 
 void Mario::apply_physics_() {
 
+    // He posat això per debugejar, s'ha de treure
+    cout << "coord x: " << pos().x << endl;
+    cout << "coord y: " << pos().y << endl;
+
     if (grounded_) {
         speed_.y = 0;
         accel_.y = 0;
@@ -156,7 +160,7 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
     }
 
     // Velocitat horitzontal
-    if (iced_) speed_.x = looking_left_*(-1)* 3 + (not looking_left_)* 3;
+    if (iced_) speed_.x = looking_left_*(-1)* 4 + (not looking_left_)* 4;
     else speed_.x = 0;
     if (window.is_key_down(left_key_)) {
         speed_.x = -4;

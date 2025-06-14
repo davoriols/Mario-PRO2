@@ -18,10 +18,28 @@ class Feather {
      */
     bool collected_ = false;
 
+    /**
+     * @brief Dades necessaries per guardar la posició de la feather
+     * quan oscil·la.
+     *
+     * Guardem una coord y decimal per poder assolir acceleracions
+     * més baixes que 1. Aquest valor es convertit a enter quan
+     * determinem la posició
+     *
+     */
+    int oscil_time_ = 20;
+    double oscil_vel_ = 0.3;
+    double decimal_position_ = pos_.y;
+
  public:
     Feather(pro2::Pt pos) : pos_(pos) {}
 
     void paint(pro2::Window& window) const;
+
+    /**
+     * @brief actualitza la posició de la feather per que oscil·li
+     */
+    void oscillar_();
 
     /**
      * @brief retorna la posició del feather

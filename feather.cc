@@ -33,6 +33,20 @@ const vector<vector<int>> Feather::sprite_ = {
     {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, b},
 };
 
+// Acció encarregada de actualitzar la posició de la moneda per que oscil·li
+void Feather::oscillar_() {
+
+    if (oscil_time_ > 0) {
+        decimal_position_ += oscil_vel_;
+        pos_.y = int(decimal_position_);
+        oscil_time_--;
+    }
+
+    if (oscil_time_ <= 0) {
+        oscil_vel_ *= -1;
+        oscil_time_ = 20;
+    }
+}
 // Acció per pintar la feather en la pantalla
 void Feather::paint(pro2::Window& window) const {
     const Pt top_left = {get_rect().left, get_rect().top};
