@@ -13,7 +13,7 @@ int main() {
     window.set_fps(FPS);
 
     // He afegit spawn temporalment, ho haig de treure
-    // pro2::Pt spawn = {1475, 100};
+    // pro2::Pt spawn = {3200, 200};
     pro2::Pt spawn = {80, 150};
     window.set_camera_topleft({spawn.x - WIDTH / 2, spawn.y - HEIGHT / 2});
     // Aixo entre mig sha de treure

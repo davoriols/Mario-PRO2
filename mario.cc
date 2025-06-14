@@ -153,7 +153,7 @@ void Mario::jump() {
 }
 
 void Mario::update(pro2::Window& window, const set<Platform *> platforms,
-    set<Coin *> coins, set<Ice *> ices, vector<Feather>& feathers, vector<Checkpoint>& checkpoints) {
+    set<Coin *> coins, set<Ice *> ices, set<Feather *> feathers, vector<Checkpoint>& checkpoints) {
     last_pos_ = pos_;
     if (window.was_key_pressed(jump_key_)) {
         jump();
@@ -212,13 +212,13 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
     }
 
     // Mirem colisions amb feathers
-    for (Feather& feather : feathers) {
-        if (interseccio_rectangles(feather.get_rect(), get_rect())) {
+    for (auto feather : feathers) {
+        if (interseccio_rectangles(feather->get_rect(), get_rect())) {
             // Si agafem una fulla
             if (double_jump_feather_!= NULL) double_jump_feather_->set_collected(false);
-            feather.set_collected(true);
+            feather->set_collected(true);
             double_jump_ = true;
-            double_jump_feather_ = &feather;
+            double_jump_feather_ = feather;
         }
     }
 

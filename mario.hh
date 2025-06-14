@@ -100,7 +100,7 @@ class Mario {
 
         // eliminem double jump
         double_jump_ = false;
-        double_jump_feather_->set_collected(false);
+        if (double_jump_feather_ != NULL) double_jump_feather_->set_collected(false);
 
     }
 
@@ -144,7 +144,7 @@ class Mario {
     void jump();
 
     void update(pro2::Window& window, const std::set<Platform *> platforms,
-                std::set<Coin *> coins, std::set<Ice *> ices, std::vector<Feather>& feathers,
+                std::set<Coin *> coins, std::set<Ice *> ices, std::set<Feather *> feathers,
                 std::vector<Checkpoint>& checkpoints);
 
  private:

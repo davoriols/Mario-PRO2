@@ -5,32 +5,26 @@
 #include "utils.hh"
 using namespace pro2;
 
-// guardo temporalment el spawn, que el vaig movent per probar diferents parts del nivell
-
 Game::Game(int width, int height, pro2::Pt spawn)
     : mario_(spawn, Keys::Up, Keys::Left, Keys::Right),
       platforms_{
           // Spawn
-          Platform(-100, 200, 250, 1000),
+          Platform(-300, 200, 250, 1000),
       },
       platFinder_(),
-      ices_{
-          Ice(100, 227, 100, 116)
-      },
+      ices_{},
       iceFinder_(),
       coins_{},
       coinFinder_(),
-      feathers_{
-      },
-      checkpoints_{
-          Checkpoint({80, 250}),
-          Checkpoint({50, 200}),
-          Checkpoint({500, 200})
-      },
+      feathers_{},
+      feathFinder_(),
+      checkpoints_{},
       finished_(false) {
 
+    // Inicialitzem el nivell
 
     // Plataformes salt simples
+    checkpoints_.push_back(Checkpoint({80, 250}));
     platforms_.push_back(Platform(250, 350, 250, 261));
     platforms_.push_back(Platform(400, 500, 250, 261));
     platforms_.push_back(Platform(550, 650, 250, 261));
@@ -66,9 +60,38 @@ Game::Game(int width, int height, pro2::Pt spawn)
     for (int i = 0; i <= 10; ++i) coins_.push_back(Coin({1750 + 16*i, 135}));
 
     platforms_.push_back(Platform(1925, 2100, 275, 286));
+    checkpoints_.push_back(Checkpoint({1975, 275}));
 
     // feather parkour
-    checkpoints_.push_back(Checkpoint({1975, 275}));
+    feathers_.push_back(Feather({2175, 250}));
+    coins_.push_back(Coin({2260, 250}));
+    platforms_.push_back(Platform(2350, 2500, 275, 286));
+
+
+    feathers_.push_back(Feather({2575, 250}));
+    coins_.push_back(Coin({2660, 250}));
+    feathers_.push_back(Feather({2760, 250}));
+    coins_.push_back(Coin({2840, 250}));
+    feathers_.push_back(Feather({2945, 250}));
+    coins_.push_back(Coin({3020, 250}));
+
+    platforms_.push_back(Platform(3100, 3300, 275, 286));
+
+    checkpoints_.push_back(Checkpoint({3200, 275}));
+
+    // Feather + ice
+    feathers_.push_back(Feather({3275, 250}));
+
+    ices_.push_back(Ice(3375, 3550, 175, 191));
+    feathers_.push_back(Feather({3525, 160}));
+
+    ices_.push_back(Ice(3375, 3550, 75, 91));
+    feathers_.push_back(Feather({3400, 60}));
+
+    ices_.push_back(Ice(3375, 3550, -25, -9));
+    feathers_.push_back(Feather({3525, -40}));
+
+    coins_.push_back(Coin({3500, -40}));
 
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
@@ -83,9 +106,14 @@ Game::Game(int width, int height, pro2::Pt spawn)
         platFinder_.add(&plat);
     }
 
-    // I cada ice
+    // cada ice
     for (Ice& ice : ices_) {
         iceFinder_.add(&ice);
+    }
+
+    // cada feather
+    for (Feather& feather : feathers_) {
+        feathFinder_.add(&feather);
     }
 
     // I cada moneda
@@ -115,8 +143,10 @@ void Game::update_objects(pro2::Window& window) {
     std::set<Platform *> platVisibles = platFinder_.query(window.camera_rect());
     // Pasem només les ices visibles
     std::set<Ice *> iceVisibles = iceFinder_.query(window.camera_rect());
+    // Pasem només les feathers visibles
+    std::set<Feather *> feathVisibles = feathFinder_.query(window.camera_rect());
 
-    mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathers_, checkpoints_);
+    mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathVisibles, checkpoints_);
 
     for (Coin& coin :coins_) coin.oscillar_();
 
