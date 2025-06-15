@@ -1,7 +1,6 @@
 #include "final.hh"
 #include "utils.hh"
 #include "window.hh"
-#include <iostream>
 
 using namespace std;
 using namespace pro2;
@@ -13,6 +12,9 @@ const int r = 0xc84d0b;
 const int g = 0x00a800;
 const int l = 0x80d010;
 const int m = 0xfcbcb0;
+const int o = 0xe69c21;
+const int v = pro2::red;
+
 
 // clang-format off
 const vector<vector<int>> Final::castle_ = {
@@ -305,6 +307,34 @@ const vector<vector<int>> Final::endmessage_ = {
 {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, w, w,},
 };
 
+
+const vector<vector<int>> Final::peach_ = {
+{_, _, _, o, _, o, o, _, o, _, _, _, _, _, _, _,},
+{_, _, _, o, o, o, o, o, o, _, _, _, _, _, _, _,},
+{_, _, v, v, v, v, v, v, v, v, _, _, _, _, _, _,},
+{_, v, v, v, v, v, v, v, v, v, v, _, _, _, _, _,},
+{_, _, v, v, v, o, b, o, v, v, v, v, _, _, _, _,},
+{_, _, _, v, o, o, b, o, o, v, o, v, _, _, _, _,},
+{_, _, o, o, o, o, o, o, o, v, o, v, _, _, _, _,},
+{_, _, _, o, o, o, o, o, o, o, o, v, v, _, _, _,},
+{_, _, o, v, v, v, o, o, o, o, o, v, v, _, _, _,},
+{_, _, o, v, v, o, o, o, o, v, v, v, v, _, _, _,},
+{_, _, _, o, o, o, o, o, o, v, v, v, v, _, _, _,},
+{_, _, _, v, v, w, o, o, v, w, v, v, v, _, _, _,},
+{_, _, v, v, w, o, o, w, w, w, w, v, v, _, _, _,},
+{_, _, v, o, w, w, w, w, o, o, w, v, v, _, _, _,},
+{_, o, o, o, o, o, o, o, o, o, w, v, v, _, _, _,},
+{_, _, o, o, o, o, o, o, o, w, v, v, v, _, _, _,},
+{_, _, _, _, v, v, w, w, w, w, v, v, _, _, _, _,},
+{_, _, _, w, w, w, w, w, w, w, w, w, w, _, _, _,},
+{_, _, w, w, w, w, w, w, w, w, w, w, w, w, _, _,},
+{_, _, w, w, w, w, w, w, w, w, w, w, w, w, _, _,},
+{_, w, w, w, w, v, v, v, v, v, v, w, w, w, w, _,},
+{_, v, v, v, v, v, v, v, v, v, v, v, v, v, v, _,},
+{_, v, v, v, v, v, w, w, w, w, v, v, v, v, v, _,},
+{w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w,},
+};
+
 // Acció per pintar la feather en la pantalla
 void Final::paint(pro2::Window& window) const {
 
@@ -314,11 +344,16 @@ void Final::paint(pro2::Window& window) const {
     paint_sprite(window, top_left_flag_, flag_, false);
     paint_sprite(window, top_left_castle_, castle_, false);
 
-    cout << endscreen_ << endl;
-
     if (endscreen_) {
-        cout << "hola" << endl;
         paint_rectangle(window, window.camera_rect(), pro2::black);
-        paint_sprite(window, {window.camera_rect().left, window.camera_rect().top}, endmessage_, false);
+
+        // Pintem missatge
+        const Pt top_left_message = {window.camera_center().x - 75, window.camera_center().y - 50};
+        paint_sprite(window, top_left_message, endmessage_, false);
+
+        // Pintem peach
+        const Pt top_left_peach = {4575, 175 - 24};
+        paint_sprite(window, top_left_peach, peach_, false);
+
     }
 }

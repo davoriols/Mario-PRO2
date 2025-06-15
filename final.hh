@@ -64,6 +64,7 @@ class Final {
     static const std::vector<std::vector<int>> castle_;
     static const std::vector<std::vector<int>> flag_;
     static const std::vector<std::vector<int>> endmessage_;
+    static const std::vector<std::vector<int>> peach_;
 };
 
 

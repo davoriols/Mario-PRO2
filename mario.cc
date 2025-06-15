@@ -248,7 +248,7 @@ void Mario::acabar(const set<Platform *> platforms, Final& final, pro2::Window& 
 
 
     if (not grounded_) {
-        pos_.y += 1;
+        pos_.y += 2;
     }
     else if (pos_.x < final.get_rect_flag().left + 144) {
         pos_.x += 2*grounded_;

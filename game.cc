@@ -11,7 +11,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
           // Spawn
           Platform(-300, 200, 250, 1000),
       },
-      final_({4200, 175}),
+      final_({4300, 175}),
       finished_(false) {
 
     // Inicialitzem el nivell
@@ -86,7 +86,13 @@ Game::Game(int width, int height, pro2::Pt spawn)
 
     coins_.push_back(Coin({3825, 125}));
 
-    platforms_.push_back(Platform(3900, 4500, 175, 1000));
+    platforms_.push_back(Platform(3900, 4800, 175, 300));
+
+    // Ultims salts de ice
+    ices_.push_back(Ice(4000, 4063, 130, 146));
+    ices_.push_back(Ice(4080, 4143, 90, 106));
+    ices_.push_back(Ice(4160, 4224, 50, 66));
+
 
     for (int i = 1; i < 90; i++) {
         for (int j = 0; j < 90 ; ++j) {
