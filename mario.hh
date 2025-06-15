@@ -2,7 +2,6 @@
 #define MARIO_HH
 
 #include <X11/X.h>
-#include <iostream>
 #include <vector>
 #include <set>
 #include "platform.hh"
@@ -53,11 +52,6 @@ class Mario {
         */
     bool iced_ = false;
 
-    /**
-     * @brief guardem cuantes monedes ha recollit cada mario
-     */
-    int coins_collected_ = 3;
-
 	void apply_physics_();
 
  public:
@@ -72,6 +66,9 @@ class Mario {
           currentcheckpoint_ = NULL;
       }
 
+    /**
+     * @brief metode per pintar el mario
+     */
     void paint(pro2::Window& window) const;
 
     pro2::Pt pos() const {
@@ -82,28 +79,11 @@ class Mario {
         pos_.y = y;
     }
 
-    void respawn(pro2::Window& window) {
 
-        lives_->eliminar_vides();
-        // Si no queden vides tornem al spawn original
-        // Mirem que sigui 1 pq es abans que restem la vida
-        if (lives_->lives_left() == 0 or currentcheckpoint_ == NULL) {
-            pos_.x = spawn_.x;
-            pos_.y = spawn_.y;
-        }
-        else {
-            pos_.x = currentcheckpoint_->pos().x;
-            pos_.y = currentcheckpoint_->pos().y - 10;
-        }
-        speed_.y = 0;
-        accel_.y = 0;
-        window.set_camera_topleft({pos_.x - window.width() / 2, pos_.y - window.height() / 2});
-
-        // eliminem double jump
-        double_jump_ = false;
-        if (double_jump_feather_ != NULL) double_jump_feather_->set_collected(false);
-
-    }
+    /**
+     * @brief Funcio per respawnear el mario quan cau del nivell
+     */
+    void respawn(pro2::Window& window);
 
     bool is_grounded() const {
         return grounded_;
@@ -128,33 +108,19 @@ class Mario {
         return {pos_.x - 6, pos_.y - 15, pos_.x + 5, pos_.y};
     }
 
-    /**
-     * @brief metode per actualitzar les monedes que hem recollit
-     */
-    void collect_coin() {
-        ++coins_collected_;
-    }
-
-    /**
-     * @brief metode que retorna les monedes que ha recollit el mario
-     */
-    int coins_collected() {
-        return coins_collected_;
-    }
-
     void jump();
 
     void update(pro2::Window& window, const std::set<Platform *> platforms,
         std::set<Coin *> coins, std::set<Ice *> ices, std::set<Feather *> feathers,
         std::vector<Checkpoint>& checkpoints, Final& final);
 
+    /**
+     * @brief Funcio per mostrar la animacio al final del nivell
+     */
     void acabar(const std::set<Platform *> platforms, Final& final, pro2::Window& window);
 
  private:
     static const std::vector<std::vector<std::vector<int>>> mario_sprite_normal_;
-
-
-    static int coins_total_;
 
 };
 

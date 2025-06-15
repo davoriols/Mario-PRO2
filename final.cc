@@ -17,6 +17,8 @@ const int v = pro2::red;
 
 
 // clang-format off
+
+// Sprite per el castell
 const vector<vector<int>> Final::castle_ = {
 {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, w, w, w, w, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, w, w, w, w, w, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,},
 {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, r, r, r, w, _, _, _, _, _, _, _, w, r, r, r, r, r, r, r, w, _, _, _, _, _, _, _, w, r, r, r, r, r, r, r, w, _, _, _, _, _, _, _, w, r, r, r, r, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,},
@@ -100,6 +102,7 @@ const vector<vector<int>> Final::castle_ = {
 {b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b,},
 };
 
+// Sprite per flag
 const vector<vector<int>> Final::flag_ = {
 {_, _, _, _, _, _, _, _, _, _, _, _, _, _, b, b, b, b, _, _, _, _, _, _,},
 {_, _, _, _, _, _, _, _, _, _, _, _, _, b, l, g, g, g, b, _, _, _, _, _,},
@@ -272,6 +275,7 @@ const vector<vector<int>> Final::flag_ = {
 };
 
 
+// Sprite missatge final
 const vector<vector<int>> Final::endmessage_ = {
 {_, _, _, _, _, _, _, _, w, w, w, w, w, w, _, w, w, _, _, _, w, w, _, _, _, w, w, w, _, _, _, w, w, _, _, _, w, w, _, w, w, _, _, _, w, w, _, _, _, _, _, _, _, _, _, _, w, w, _, _, w, w, _, _, w, w, w, w, w, _, _, w, w, _, _, _, w, w, _, _, _, _, _, _, _, _, _, w, w, _, _, _, w, w, _, _, _, w, w, w, _, _, _, w, w, w, w, w, w, _, _, _, w, w, w, w, w, w, _, _, w, w, w, w, w, _, _, _, _, _, w, w, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,},
 {_, _, _, _, _, _, _, _, _, _, w, w, _, _, _, w, w, _, _, _, w, w, _, _, w, w, _, w, w, _, _, w, w, w, _, _, w, w, _, w, w, _, _, w, w, _, _, _, _, _, _, _, _, _, _, _, w, w, _, _, w, w, _, w, w, _, _, _, w, w, _, w, w, _, _, _, w, w, _, _, _, _, _, _, _, _, _, w, w, w, _, w, w, w, _, _, w, w, _, w, w, _, _, w, w, _, _, _, w, w, _, _, _, _, w, w, _, _, _, w, w, _, _, _, w, w, _, _, _, w, w, w, w, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,},
@@ -307,7 +311,7 @@ const vector<vector<int>> Final::endmessage_ = {
 {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, w, w,},
 };
 
-
+// Sprite de Peach
 const vector<vector<int>> Final::peach_ = {
 {_, _, _, o, _, o, o, _, o, _, _, _, _, _, _, _,},
 {_, _, _, o, o, o, o, o, o, _, _, _, _, _, _, _,},
@@ -341,9 +345,11 @@ void Final::paint(pro2::Window& window) const {
     const Pt top_left_castle_ = {pos_.x + 105, pos_.y -79};
     const Pt top_left_flag_ = {get_rect_flag().left - 8, get_rect_flag().top};
 
+    // Pintem castell i flag
     paint_sprite(window, top_left_flag_, flag_, false);
     paint_sprite(window, top_left_castle_, castle_, false);
 
+    // Si hem arribat al castell, posem la escena final
     if (endscreen_) {
         paint_rectangle(window, window.camera_rect(), pro2::black);
 

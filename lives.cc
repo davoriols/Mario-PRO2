@@ -1,7 +1,6 @@
 #include "lives.hh"
 #include "utils.hh"
 #include "window.hh"
-#include <iostream>
 
 using namespace std;
 using namespace pro2;
@@ -13,6 +12,8 @@ const int y = pro2::yellow;
 const int r = pro2::red;
 
 // clang-format off
+
+// Sprite per lives
 const vector<vector<int>> Lives::sprite_ = {
     {_, _, b, b, b, _, _, _, b, b, b, _, _},
     {_, b, r, r, r, b, _, b, r, r, r, b, _},
@@ -28,6 +29,7 @@ const vector<vector<int>> Lives::sprite_ = {
     {_, _, _, _, _, _, b, _, _, _, _, _, _}
 };
 
+// Missatge de game over
 const vector<vector<int>> Lives::game_over_ = {
     {_, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w},
     {_, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w},
@@ -71,6 +73,7 @@ const vector<vector<int>> Lives::game_over_ = {
     {_, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, _, _, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, _},
 };
 
+// Subtitol de gameover
 const vector<vector<int>> Lives::message_ = {
     {w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, _, _, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, _, _, w, w, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, _, _},
     {w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, _, _, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, _, _, _, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, _, _, w, w, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, w, w, _, _, w, w, w, w, w, w, _, _},
@@ -88,8 +91,9 @@ void Lives::paint(pro2::Window& window) {
     for (int i = 0; i < lives_left_; ++i) {
         const Pt top_left = {window.camera_rect().left + 5 + 18*i, window.camera_rect().top + 5};
         paint_sprite(window, top_left, sprite_, false);
-
     }
+
+    // Si no queden vides pintem la pantalla de gameover
     if (lives_left_ == 0) {
         paint_rectangle(window, window.camera_rect(), pro2::black);
         const Pt gameover_top_left = {window.camera_center().x - 51, window.camera_center().y - 40};

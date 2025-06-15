@@ -11,6 +11,8 @@ const int b = pro2::black;
 const int y = pro2::yellow;
 
 // clang-format off
+
+// Sprite per la moneda
 const vector<vector<int>> Coin::coin_sprite_ = {
     {_, _, y, y, y, y, b, b, _, _},
     {_, y, y, y, y, y, y, b, b, _},

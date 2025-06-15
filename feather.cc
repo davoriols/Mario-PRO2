@@ -13,6 +13,8 @@ const int y = pro2::yellow;
 const int r = pro2::red;
 
 // clang-format off
+
+// Sprite del feather
 const vector<vector<int>> Feather::sprite_ = {
     {_, b, b, b, b, _, _, _, _, _, _, _, _, _, _, _, _},
     {b, b, b, o, o, b, b, _, _, _, _, _, _, _, _, _, _},
@@ -33,7 +35,7 @@ const vector<vector<int>> Feather::sprite_ = {
     {_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, b},
 };
 
-// Acció encarregada de actualitzar la posició de la moneda per que oscil·li
+// Acció encarregada de actualitzar la posició del feather per que oscil·li
 void Feather::oscillar_() {
 
     if (oscil_time_ > 0) {

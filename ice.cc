@@ -10,6 +10,8 @@ const int a = 0x0049f6fc;
 const int _ = -1;
 
 // clang-format off
+
+// sprite per el tile de gel
 const vector<vector<int>> Ice::ice_texture_ = {
     {_, b, b, b, b, b, b, b, b, b, b, b, b, b, b, _},
     {b, b, a, a, a, a, w, a, w, w, w, a, w, w, b, b},
@@ -30,6 +32,7 @@ const vector<vector<int>> Ice::ice_texture_ = {
 };
 // clang-format on
 
+// Acció per pintar el gel en la pantalla
 void Ice::paint(pro2::Window& window) const {
     const int xsz = ice_texture_.size();
     const int ysz = ice_texture_[0].size();
@@ -42,6 +45,7 @@ void Ice::paint(pro2::Window& window) const {
     }
 }
 
+// Funcions per comprovar collisions amb el gel
 bool Ice::has_crossed_floor_downwards(pro2::Pt plast, pro2::Pt pcurr) const {
     return (left_ <= plast.x && plast.x <= right_) && (left_ <= pcurr.x && pcurr.x <= right_) &&
            (plast.y <= top_ && pcurr.y >= top_);

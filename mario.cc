@@ -19,6 +19,7 @@ const int o = 0x00f9a931;
 
 // clang-format off
 const vector<vector<vector<int>>> Mario::mario_sprite_normal_ = {
+    // Sprite del mario en estat base
     {
     {_, _, _, r, r, r, r, r, _, _, _, _},
     {_, _, r, r, r, r, r, r, r, r, r, _},
@@ -108,10 +109,6 @@ void Mario::paint(pro2::Window& window) const {
 
 void Mario::apply_physics_() {
 
-    // He posat això per debugejar, s'ha de treure
-    cout << "coord x: " << pos().x << endl;
-    cout << "coord y: " << pos().y << endl;
-
     if (grounded_) {
         speed_.y = 0;
         accel_.y = 0;
@@ -147,7 +144,6 @@ void Mario::jump() {
 
         // Eliminem una feather de les que hem agafat i la posem a no collected pq torni a apareixer
         double_jump_feather_->set_collected(false);
-
         double_jump_ = false;
 
         accel_time_ = 2;
@@ -155,16 +151,19 @@ void Mario::jump() {
 }
 
 void Mario::update(pro2::Window& window, const set<Platform *> platforms,
-    set<Coin *> coins, set<Ice *> ices, set<Feather *> feathers,
-    vector<Checkpoint>& checkpoints, Final& final) {
+                   set<Coin *> coins, set<Ice *> ices, set<Feather *> feathers,
+                   vector<Checkpoint>& checkpoints, Final& final) {
     last_pos_ = pos_;
     if (window.was_key_pressed(jump_key_)) {
         jump();
     }
 
     // Velocitat horitzontal
+
+    // Si està en gel apliquem una velocitat constant
     if (iced_) speed_.x = looking_left_*(-1)* 4 + (not looking_left_)* 4;
     else speed_.x = 0;
+
     if (window.is_key_down(left_key_)) {
         speed_.x = -4;
     } else if (window.is_key_down(right_key_)) {
@@ -204,12 +203,11 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
         }
     }
 
-    // Check if coins are collected
+   // Mirem collisions amb monedes
     for (auto coin : coins) {
         if (interseccio_rectangles(coin->get_rect(), get_rect())) {
             if (not coin->is_collected()) {
                 coin->set_collected();
-                collect_coin();
             }
         }
     }
@@ -217,7 +215,7 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
     // Mirem colisions amb feathers
     for (auto feather : feathers) {
         if (interseccio_rectangles(feather->get_rect(), get_rect())) {
-            // Si agafem una fulla
+            // Si agafem una feather desactivem la anterior i activem la nova
             if (double_jump_feather_!= NULL) double_jump_feather_->set_collected(false);
             feather->set_collected(true);
             double_jump_ = true;
@@ -225,7 +223,7 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
         }
     }
 
-    // Mirem colisions amb feathers
+    // Mirem colisions amb checkpoints
     for (Checkpoint& checkpoint : checkpoints) {
         if (interseccio_rectangles(checkpoint.get_rect(), get_rect())) {
             // si fem un checkpoint, desactivem l'anterior i activem el nou
@@ -236,7 +234,36 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
     }
 }
 
+// Funcio per respawnear el mario
+void Mario::respawn(pro2::Window& window) {
+
+    lives_->eliminar_vides();
+    // Si no queden vides tornem al spawn original
+    // Si tampoc hem tocat cap checkpoint tornem a spawn tot i que per el diseny del nivell no hauria de passar
+    if (lives_->lives_left() == 0 or currentcheckpoint_ == NULL) {
+        pos_.x = spawn_.x;
+        pos_.y = spawn_.y;
+    }
+    else {
+        pos_.x = currentcheckpoint_->pos().x;
+        pos_.y = currentcheckpoint_->pos().y - 10;
+    }
+
+    speed_.y = 0;
+    accel_.y = 0;
+    window.set_camera_topleft({pos_.x - window.width() / 2, pos_.y - window.height() / 2});
+
+    // eliminem double jump
+    double_jump_ = false;
+    if (double_jump_feather_ != NULL) double_jump_feather_->set_collected(false);
+}
+
+
+// Funcio per executar la animacio final del nivell
 void Mario::acabar(const set<Platform *> platforms, Final& final, pro2::Window& window) {
+
+    // Baixem la bandera fins tocar el terra
+
     // Mirem colisions amb plataformes
     for (auto platform : platforms) {
         if (platform->has_crossed_floor_downwards(last_pos_, pos_)) {
@@ -250,13 +277,14 @@ void Mario::acabar(const set<Platform *> platforms, Final& final, pro2::Window& 
     if (not grounded_) {
         pos_.y += 2;
     }
+    // Quan arribem el terra, movem el mario fins l'entrada del castell
     else if (pos_.x < final.get_rect_flag().left + 144) {
         pos_.x += 2*grounded_;
 
         // Movem la camara pq el mario estigui ben colocat
         window.move_camera({4, 0});
     }
-    // Posem la escena final
+    // Posem la escena final amb el missatge i peach
     else {
         final.set_endscreen();
     }

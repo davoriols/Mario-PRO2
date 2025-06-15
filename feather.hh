@@ -14,7 +14,7 @@ class Feather {
     pro2::Pt pos_;
 
     /**
-     * @brief variabla que guarda si la feather ha sigut recollida
+     * @brief variabla que guarda si el feather ha sigut recollida
      */
     bool collected_ = false;
 
@@ -34,10 +34,13 @@ class Feather {
  public:
     Feather(pro2::Pt pos) : pos_(pos) {}
 
+    /**
+     * @brief metode per pintar el feather
+     */
     void paint(pro2::Window& window) const;
 
     /**
-     * @brief actualitza la posició de la feather per que oscil·li
+     * @brief actualitza la posició del feather per que oscil·li
      */
     void oscillar_();
 

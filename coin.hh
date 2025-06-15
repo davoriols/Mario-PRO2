@@ -40,6 +40,9 @@ class Coin {
      */
     void oscillar_();
 
+    /**
+     * @brief metode per pintar la moneda
+     */
     void paint(pro2::Window& window) const;
 
     /**

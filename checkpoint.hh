@@ -21,6 +21,9 @@ class Checkpoint {
  public:
     Checkpoint(pro2::Pt pos) : pos_(pos) {}
 
+    /**
+     * @brief metode per pintar el checkpoint
+     */
     void paint(pro2::Window& window) const;
 
     /**
@@ -31,7 +34,7 @@ class Checkpoint {
     }
 
     /**
-     * @brief mètode per actualitzar l'estat de la moneda
+     * @brief metode per actualitzar l'estat del checkpoint
      */
     void set_collected(bool collected) {
         collected_ = collected;

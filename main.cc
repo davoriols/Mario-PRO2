@@ -1,4 +1,3 @@
-#include <vector>
 #include "game.hh"
 #include "window.hh"
 
@@ -12,12 +11,8 @@ int main() {
     pro2::Window window("Mario Pro 2", WIDTH, HEIGHT, ZOOM);
     window.set_fps(FPS);
 
-    // He afegit spawn temporalment, ho haig de treure
-    pro2::Pt spawn = {3300, 175};
-    // pro2::Pt spawn = {80, 200};
-    window.set_camera_topleft({spawn.x - WIDTH / 2, spawn.y - HEIGHT / 2});
-    // Aixo entre mig sha de treure
-    Game game(WIDTH, HEIGHT, spawn);
+
+    Game game(WIDTH, HEIGHT);
 
 
     while (window.next_frame() && !game.is_finished()) {

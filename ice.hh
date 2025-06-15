@@ -19,7 +19,15 @@ class Ice {
     Ice(int left, int right, int top, int bottom)
         : left_(left), right_(right), top_(top), bottom_(bottom) {}
 
+    /**
+     * @brief metode per pintar el ice
+     */
     void paint(pro2::Window& window) const;
+
+
+    /**
+     * @brief Funció per comprovar collisions amb el ice
+     */
     bool has_crossed_floor_downwards(pro2::Pt plast, pro2::Pt pcurr) const;
     bool is_pt_inside(pro2::Pt pt) const;
 

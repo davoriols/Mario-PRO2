@@ -24,8 +24,14 @@ class Lives {
  public:
     Lives(int lives) : lives_inicials_(lives) {}
 
+    /**
+     * @brief metode per pintar les vides
+     */
     void paint(pro2::Window& window);
 
+    /**
+     * @brief retorna les vides que queden
+     */
     int lives_left() {
         return lives_left_;
     }

@@ -23,6 +23,9 @@ class Final {
  public:
     Final(pro2::Pt pos) : pos_(pos) {}
 
+    /**
+     * @brief metode per pintar la flag i el castell
+     */
     void paint(pro2::Window& window) const;
 
     /**

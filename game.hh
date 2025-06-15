@@ -13,7 +13,6 @@
 #include "final.hh"
 
 class Game {
-    pro2::Pt                 spawn_;
     Mario                    mario_;
 
     std::vector<Platform>    platforms_;
@@ -40,7 +39,7 @@ class Game {
     void update_camera(pro2::Window& window);
 
  public:
-    Game(int width, int height, pro2::Pt spawn);
+    Game(int width, int height);
 
     void update(pro2::Window& window);
     void paint(pro2::Window& window);

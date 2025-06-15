@@ -51,6 +51,9 @@ class Finder {
         return celles;
     }
 
+    /**
+     * @brief Afageix elements al finder
+     */
     void add(T *t){
         // per cada cella on interseca t afegim t a aquella cella i guardem la coordenada
         std::set<std::pair<int, int>> coords = interseccioCelles(t->get_rect());
@@ -61,11 +64,17 @@ class Finder {
         }
     }
 
+    /**
+     * @brief Actualitza elements al finder
+     */
     void update(T *t) {
         remove(t);
         add(t);
     }
 
+    /**
+     * @brief Elimina elements al finder
+     */
     void remove(T *t) {
         // Eliminem t de les celles on estava
         auto it = coordenades_.find(t);

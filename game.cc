@@ -5,8 +5,8 @@
 #include "utils.hh"
 using namespace pro2;
 
-Game::Game(int width, int height, pro2::Pt spawn)
-    : mario_(spawn, Keys::Up, Keys::Left, Keys::Right),
+Game::Game(int width, int height)
+    : mario_({80, 200}, Keys::Up, Keys::Left, Keys::Right),
       platforms_{
           // Spawn
           Platform(-300, 200, 250, 1000),
@@ -60,6 +60,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
     coins_.push_back(Coin({2260, 250}));
     platforms_.push_back(Platform(2350, 2500, 275, 286));
 
+    checkpoints_.push_back(Checkpoint({2425, 275}));
 
     feathers_.push_back(Feather({2575, 250}));
     coins_.push_back(Coin({2660, 250}));
@@ -84,6 +85,8 @@ Game::Game(int width, int height, pro2::Pt spawn)
     ices_.push_back(Ice(3375, 3710, -25, -9));
     feathers_.push_back(Feather({3690, -40}));
 
+    coins_.push_back(Coin({3750, -90}));
+
     coins_.push_back(Coin({3825, 125}));
 
     platforms_.push_back(Platform(3900, 4800, 175, 300));
@@ -91,16 +94,11 @@ Game::Game(int width, int height, pro2::Pt spawn)
     // Ultims salts de ice
     ices_.push_back(Ice(4000, 4063, 130, 146));
     ices_.push_back(Ice(4080, 4143, 90, 106));
-    ices_.push_back(Ice(4160, 4224, 50, 66));
+    ices_.push_back(Ice(4160, 4223, 50, 66));
 
 
-    for (int i = 1; i < 90; i++) {
-        for (int j = 0; j < 90 ; ++j) {
-            // platforms_.push_back(Platform(250 + i * 200, 400 + i * 200, 150 + 50 *j, 161 + 50*j));
-            // coins_.push_back(Coin({230 + i * 200, 90 + 50 * j}));
-            // coins_.push_back(Coin({230 + i * 200 + 100, 87 + 50 * j}));
-        }
-    }
+
+    // Afegim els elements als finders corresponents
 
     // Afegim cada plataforma a un Finder de plataformes:
     for (Platform& plat : platforms_) {
@@ -147,6 +145,7 @@ void Game::update_objects(pro2::Window& window) {
     // Pasem només les feathers visibles
     std::set<Feather *> feathVisibles = feathFinder_.query(window.camera_rect());
 
+
     // Mirem si hem arribat al final
     if (interseccio_rectangles(mario_.get_rect(), final_.get_rect_flag())) {
         final_.set_collected();
@@ -156,14 +155,15 @@ void Game::update_objects(pro2::Window& window) {
     if (final_.is_collected()) {
         mario_.acabar(platVisibles, final_, window);
     }
+    // Si no hem arribat al final, actualitzem el mario de manera normal
     else {
         mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathVisibles, checkpoints_, final_);
     }
 
+    // Animacions per monedes i feathers
     for (Coin& coin :coins_) coin.oscillar_();
 
     for (Feather& feather : feathers_) feather.oscillar_();
-
 
 }
 
@@ -237,8 +237,5 @@ void Game::paint(pro2::Window& window) {
     }
 
     final_.paint(window);
-
     mario_.paint(window);
-
-
 }

@@ -13,6 +13,8 @@ const int y = pro2::yellow;
 const int r = pro2::red;
 
 // clang-format off
+
+// Sprites per el checkpoint en els dos estats
 const vector<vector<vector<int>>> Checkpoint::sprite_ = {
     {
     {_, _, b, b, b, b, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _},
@@ -100,7 +102,7 @@ const vector<vector<vector<int>>> Checkpoint::sprite_ = {
     },
 };
 
-// Acció per pintar la feather en la pantalla
+// Acció per pintar el checkpoint en la pantalla
 void Checkpoint::paint(pro2::Window& window) const {
     const Pt top_left = {get_rect().left, get_rect().top};
     paint_sprite(window, top_left, sprite_[not collected_], false);
