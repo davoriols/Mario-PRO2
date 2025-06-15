@@ -1,6 +1,8 @@
 #include "mario.hh"
+#include <X11/X.h>
 #include "checkpoint.hh"
 #include "feather.hh"
+#include "final.hh"
 #include "utils.hh"
 using namespace std;
 using namespace pro2;
@@ -153,7 +155,8 @@ void Mario::jump() {
 }
 
 void Mario::update(pro2::Window& window, const set<Platform *> platforms,
-    set<Coin *> coins, set<Ice *> ices, set<Feather *> feathers, vector<Checkpoint>& checkpoints) {
+    set<Coin *> coins, set<Ice *> ices, set<Feather *> feathers,
+    vector<Checkpoint>& checkpoints, Final& final) {
     last_pos_ = pos_;
     if (window.was_key_pressed(jump_key_)) {
         jump();
@@ -231,4 +234,31 @@ void Mario::update(pro2::Window& window, const set<Platform *> platforms,
             currentcheckpoint_ = &checkpoint;
         }
     }
+}
+
+void Mario::acabar(const set<Platform *> platforms, Final& final, pro2::Window& window) {
+    // Mirem colisions amb plataformes
+    for (auto platform : platforms) {
+        if (platform->has_crossed_floor_downwards(last_pos_, pos_)) {
+            set_grounded(true);
+            iced_ = false;
+            set_y(platform->top());
+        }
+    }
+
+
+    if (not grounded_) {
+        pos_.y += 1;
+    }
+    else if (pos_.x < final.get_rect_flag().left + 144) {
+        pos_.x += 2*grounded_;
+
+        // Movem la camara pq el mario estigui ben colocat
+        window.move_camera({4, 0});
+    }
+    // Posem la escena final
+    else {
+        final.set_endscreen();
+    }
+
 }

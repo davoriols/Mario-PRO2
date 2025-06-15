@@ -12,6 +12,7 @@
 #include "checkpoint.hh"
 #include "lives.hh"
 #include "ice.hh"
+#include "final.hh"
 
 class Mario {
  private:
@@ -45,7 +46,7 @@ class Mario {
     /**
         * @brief Comptador per les vides
         */
-    Lives* lives_ = new Lives(3);
+    Lives* lives_ = new Lives(5);
 
     /**
         * @brief Variables per les plataformes de gel
@@ -144,8 +145,10 @@ class Mario {
     void jump();
 
     void update(pro2::Window& window, const std::set<Platform *> platforms,
-                std::set<Coin *> coins, std::set<Ice *> ices, std::set<Feather *> feathers,
-                std::vector<Checkpoint>& checkpoints);
+        std::set<Coin *> coins, std::set<Ice *> ices, std::set<Feather *> feathers,
+        std::vector<Checkpoint>& checkpoints, Final& final);
+
+    void acabar(const std::set<Platform *> platforms, Final& final, pro2::Window& window);
 
  private:
     static const std::vector<std::vector<std::vector<int>>> mario_sprite_normal_;

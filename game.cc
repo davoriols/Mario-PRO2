@@ -11,7 +11,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
           // Spawn
           Platform(-300, 200, 250, 1000),
       },
-      end_({4200, 175}),
+      final_({4200, 175}),
       finished_(false) {
 
     // Inicialitzem el nivell
@@ -84,6 +84,7 @@ Game::Game(int width, int height, pro2::Pt spawn)
     ices_.push_back(Ice(3375, 3710, -25, -9));
     feathers_.push_back(Feather({3690, -40}));
 
+    coins_.push_back(Coin({3825, 125}));
 
     platforms_.push_back(Platform(3900, 4500, 175, 1000));
 
@@ -140,11 +141,24 @@ void Game::update_objects(pro2::Window& window) {
     // Pasem només les feathers visibles
     std::set<Feather *> feathVisibles = feathFinder_.query(window.camera_rect());
 
-    mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathVisibles, checkpoints_);
+    // Mirem si hem arribat al final
+    if (interseccio_rectangles(mario_.get_rect(), final_.get_rect_flag())) {
+        final_.set_collected();
+    }
+
+    // si hem arribat al final fem l'animació d'acabar
+    if (final_.is_collected()) {
+        mario_.acabar(platVisibles, final_, window);
+    }
+    else {
+        mario_.update(window, platVisibles, coinVisibles, iceVisibles, feathVisibles, checkpoints_, final_);
+    }
 
     for (Coin& coin :coins_) coin.oscillar_();
 
     for (Feather& feather : feathers_) feather.oscillar_();
+
+
 }
 
 void Game::update_camera(pro2::Window& window) {
@@ -216,8 +230,9 @@ void Game::paint(pro2::Window& window) {
         checkpoint.paint(window);
     }
 
-    end_.paint(window);
+    final_.paint(window);
 
     mario_.paint(window);
+
 
 }
